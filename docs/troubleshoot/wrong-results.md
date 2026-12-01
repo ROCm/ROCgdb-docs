@@ -54,7 +54,7 @@ HIP API call failed with error hipErrorInvalidDevice (101): invalid device ordin
 The $_hiperr convenience variable holds the error number.
 ```
 
-Run `backtrace` to see which call in your code failed, and fix that call first. See [catch hiperr](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Set-Catchpoints.html#catch-hiperr).
+Run `backtrace` to see which call in your code failed, and fix that call first. See [catch hiperr](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Set-Catchpoints.html#index-catch-hiperr).
 :::
 
 (rocgdb-wr-find-workitem)=
@@ -186,7 +186,7 @@ If the value is right when this work-item writes it but wrong at the end, someth
 (gdb) continue
 ```
 
-Each time the value changes, ROCgdb stops and shows the old value and the new value. Run `info threads` to see which wave is current. This sample watches the output element in the saxpy example on gfx90a, and the store that changes it is the kernel's own, on line 44 of `main.hip`. A write by another kernel or a copy stops the same way. It's Hardware watchpoint 2 because the breakpoint from step 3 comes first. It's 3 if you also ran step 1, which set a catchpoint:
+Each time the value changes, ROCgdb stops and shows the old value and the new value. Run `info threads` to see which wave is current. This sample watches the output element in the saxpy example on gfx90a, and the store that changes it is the kernel's own, on line 44 of `main.hip`. A write by another kernel or a copy stops the same way. The watchpoint is number 2 because the breakpoint from step 3 is number 1. If you also ran step 1, the catchpoint is number 1, the breakpoint is 2, and the watchpoint is 3:
 
 ```text
 Thread 21 "saxpy_kernel" hit Hardware watchpoint 2: -location d_y[global_idx]
@@ -231,7 +231,7 @@ Find what you see in the first column.
 * - `hit Catchpoint 1 (HIP error)`
   - A HIP API call failed.
   - Run `backtrace` and fix that call ({ref}`step 1 <rocgdb-wr-check-hiperr>`).
-  - [catch hiperr](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Set-Catchpoints.html#catch-hiperr)
+  - [catch hiperr](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Set-Catchpoints.html#index-catch-hiperr)
 * - A conditional breakpoint never stops
   - The condition is never true, or that work-item isn't launched.
   - Check `gridDim` and `blockDim` ({ref}`step 3 <rocgdb-wr-stop-workitem>`).
