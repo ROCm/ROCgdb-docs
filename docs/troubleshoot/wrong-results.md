@@ -186,26 +186,32 @@ If the value is right when this work-item writes it but wrong at the end, someth
 (gdb) continue
 ```
 
-Each time the value changes, ROCgdb stops and shows the old value and the new value. Run `info threads` to see which wave is current. This sample uses a modified copy of the saxpy example, `saxpy2.hip`, in which a second kernel, `clobber_kernel`, overwrites the element. It's Hardware watchpoint 3 because the catchpoint and breakpoint from steps 1 and 3 come first:
+Each time the value changes, ROCgdb stops and shows the old value and the new value. Run `info threads` to see which wave is current. This sample watches the output element in the saxpy example on gfx90a, and the store that changes it is the kernel's own, on line 44 of `main.hip`. A write by another kernel or a copy stops the same way. It's Hardware watchpoint 2 because the breakpoint from step 3 comes first. It's 3 if you also ran step 1, which set a catchpoint:
 
 ```text
-Thread 15634 "clobber_kernel" hit Hardware watchpoint 3: -location d_y[global_idx]
-Old value = 2003
-New value = -1
-clobber_kernel (d_y=0x7fffe9200000) at saxpy2.hip:17
-17      }
-Warning: precise memory signal reporting is not enabled, watchpoint stop location may not be accurate. See "show amdgpu precise-memory".
+Thread 21 "saxpy_kernel" hit Hardware watchpoint 2: -location d_y[global_idx]
+Old value = 1
+New value = 2003
+saxpy_kernel (a=2, d_x=0x7fffe9c00000, d_y=0x7fffe9600000, size=1000000) at main.hip:46
+46	}
+Warning: precise memory signal reporting is not enabled, watchpoint stop
+location may not be accurate.  See "show amdgpu precise-memory".
 ```
 
-**Expected result:** ROCgdb stops at the write that changes `2003` to the wrong value, and selects lane 0 of the wave that wrote it. On gfx9 GPUs such as gfx90a and gfx942, the stop is reported after the writing line, with the warning shown in the sample. To stop on the writing line, run `set amdgpu precise-memory on` before `run`. The stop is then on the line that wrote the value (line 16, `d_y[global_idx] = -1.0f;`, in this example), with no warning.
+**Expected result:** ROCgdb stops at the write that changes the value, in the wave that wrote it. Where the stop is reported depends on the GPU:
+
+* On gfx9 GPUs such as gfx90a and gfx942, the stop is reported after the writing line, with the warning shown in the sample. Here the write is on line 44 and the stop is on line 46, because line 45 has no code. The stop is at the first instruction after the write, so the line it reports depends on the code that follows the write.
+* On gfx10, gfx11, and gfx12 GPUs, the stop is in the middle of the writing line (line 44 here), with the same warning.
+
+On gfx9, `set amdgpu precise-memory on` before `run` moves the stop to the instruction immediately after the store. The reported line is still the line of that instruction, so it's the writing line only if that instruction belongs to it. Precise memory isn't available on gfx10, gfx11, and gfx12.
 
 This warning is specific to watchpoint stops. A memory violation (`SIGSEGV`) prints a different warning, `precise memory violation signal reporting is not enabled`. See the {ref}`Interpret table <rocgdb-wr-interpret>`.
 
 :::{admonition} If this fails
 
 * **The value changes but ROCgdb doesn't stop.** A `hipMemcpy` probably wrote it. Some copies use direct memory access (DMA), which watchpoints don't see. Quit, then start ROCgdb with `HSA_ENABLE_SDMA=0 rocgdb ./saxpy` and repeat from {ref}`step 3 <rocgdb-wr-stop-workitem>`. ROCgdb then stops in a runtime copy kernel rather than in your code, which shows that a copy wrote the value. If the runtime does a copy with a kernel, the watchpoint catches it even without `HSA_ENABLE_SDMA=0`.
-* **The watchpoint doesn't stop on a write by the kernel's last instruction.** Add code after the write, or move the write earlier, and the watchpoint should stop.
-* **Precise memory isn't available.** After you set it and before `run`, `show amdgpu precise-memory` says `on (currently disabled)` on every GPU, so that alone isn't a failure. If ROCgdb prints `AMDGPU precise memory access reporting could not be enabled.` after `run`, the GPU or its driver doesn't support precise memory. It's available on gfx90a, gfx942, and gfx950, and not available on gfx1100 and gfx1201. Without it, ROCgdb can report a watchpoint stop after the writing instruction.
+* **The watchpoint doesn't stop on a write by the kernel's last instruction.** On gfx10, gfx11, and gfx12, without precise memory, ROCgdb can miss a write that is the last instruction of the kernel. Add code after the write, or move the write earlier, and the watchpoint should stop.
+* **Precise memory isn't available.** After you set it and before `run`, `show amdgpu precise-memory` says `on (currently disabled)` on every GPU, so that alone isn't a failure. If ROCgdb prints `AMDGPU precise memory access reporting could not be enabled.` after `run`, the GPU or its driver doesn't support precise memory. It's available on gfx90a, gfx942, and gfx950, and not available on gfx10, gfx11, and gfx12 (checked on gfx1030, gfx1100, gfx1200, and gfx1201). Without it, ROCgdb can report a watchpoint stop after the writing instruction.
 * **You set more than four `watch` watchpoints, or their combined size is over 32 bytes.** ROCgdb stops with `Could not insert hardware watchpoint` and doesn't fall back to software watchpoints. Delete the others with `delete <number>`. ROCgdb takes `rwatch` and `awatch` but can't insert them, so `continue` also fails with the same error. A single `watch` whose size alone is over 32 bytes is the exception: ROCgdb falls back to a slow software watchpoint.
 :::
 
