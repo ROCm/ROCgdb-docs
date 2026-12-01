@@ -132,16 +132,16 @@ Start from the symptom you saw, not a command name.
 
 ## What ROCgdb does
 
-ROCgdb debugs both halves of a ROCm application in one session: the host code running on the CPU, and the kernels running on AMD GPUs. GPU waves appear as threads next to the host threads, so you use the same GDB commands for both. With ROCgdb, you can do the following.
+ROCgdb debugs both halves of a ROCm application in one session: the host code running on the CPU, and the kernels running on AMD GPUs. GPU waves appear as threads next to the host threads, so you use the same GDB commands for both. With ROCgdb, you can do the following:
 
-* **Stop inside a kernel.** Set breakpoints on a kernel or a source line, with conditions that ROCgdb checks for each lane. See {ref}`Debug your first HIP kernel <rocgdb-first-hip-kernel>`.
-* **Inspect waves and lanes.** List waves with `info threads` and lanes with `info lanes`, switch between them with `thread` and `lane`, and print a value for every lane at once. See {ref}`GPU execution state <rocgdb-gpu-execution-state>`.
-* **See what the GPU is running.** List GPUs, queues, and kernel launches with `info agents`, `info queues`, and `info dispatches`. See [Debugging heterogeneous programs](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Heterogeneous-Debugging.html).
-* **Catch errors where they happen.** `catch hiperr` stops when a HIP API call fails, and `set amdgpu precise-memory on` reports a GPU memory violation immediately after the instruction that caused it, on GPUs that support it (gfx90a, gfx942, and gfx950). See [catch hiperr](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Set-Catchpoints.html#catch-hiperr) and [memory violation reporting](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Memory-Violation-Reporting).
-* **Watch GPU memory.** Stop when a value changes, with up to four hardware write watchpoints. See {ref}`step 6 of Wrong results <rocgdb-wr-watch>`.
-* **Attach to a running application.** Use `rocgdb -p` to look at an application that's already running. See {ref}`rocgdb-attach`.
-* **Debug after a crash.** Open a core file that holds both CPU and GPU state. ROCgdb writes one with `gcore`. When a GPU fault crashes the application, the ROCm runtime writes a GPU core file (for example `gpucore.<pid>.gpu`) and the kernel writes a host core file. Merge them with `roccoremerge`. See [AMD GPU core dumps](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-core-dumps).
-* **Use it from other tools.** Debug from an editor such as Visual Studio Code, or debug HIP kernels launched from Python. See {ref}`Set up third-party tools <setting-third-party>` and {ref}`Debug Python kernel code <debugging-python>`.
+* **Stop inside a kernel:** Set breakpoints on a kernel or a source line, with conditions that ROCgdb checks for each lane. See {ref}`Debug your first HIP kernel <rocgdb-first-hip-kernel>`.
+* **Inspect waves and lanes:** List waves with `info threads` and lanes with `info lanes`, switch between them with `thread` and `lane`, and print a value for every lane at once. See {ref}`GPU execution state <rocgdb-gpu-execution-state>`.
+* **See what the GPU is running:** List GPUs, queues, and kernel launches with `info agents`, `info queues`, and `info dispatches`. See [Debugging heterogeneous programs](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Heterogeneous-Debugging.html).
+* **Catch errors where they happen:** `catch hiperr` stops when a HIP API call fails, and `set amdgpu precise-memory on` reports a GPU memory violation immediately after the instruction that caused it, on GPUs that support it (gfx90a, gfx942, and gfx950). See [catch hiperr](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Set-Catchpoints.html#index-catch-hiperr) and [memory violation reporting](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Memory-Violation-Reporting).
+* **Watch GPU memory:** Stop when a value changes, with up to four hardware write watchpoints. See {ref}`step 6 of Wrong results <rocgdb-wr-watch>`.
+* **Attach to a running application:** Use `rocgdb -p` to look at an application that's already running. See {ref}`rocgdb-attach`.
+* **Debug after a crash:** Open a core file that holds both CPU and GPU state. ROCgdb writes one with `gcore`. When a GPU fault crashes the application, the ROCm runtime writes a GPU core file (for example `gpucore.<pid>.gpu`) and the kernel writes a host core file. Merge them with `roccoremerge`. See [AMD GPU core dumps](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-core-dumps).
+* **Use it from other tools:** Debug from an editor such as Visual Studio Code, or debug HIP kernels launched from Python. See {ref}`Set up third-party tools <setting-third-party>` and {ref}`Debug Python kernel code <debugging-python>`.
 
 ## Reference
 
