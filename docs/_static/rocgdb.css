@@ -183,3 +183,10 @@
 .rocgdb-footer-note p {
   margin-bottom: 0.4rem;
 }
+
+/* Dark mode: the diagrams are <img> SVGs with fixed light colors, so invert
+   them and rotate the hue back to keep the blues blue. */
+html[data-theme="dark"] .bd-content img[src*="/rocgdb-"][src$=".svg"]:not(.only-dark, .dark-light) {
+  background-color: transparent;
+  filter: invert(0.9) hue-rotate(180deg);
+}
