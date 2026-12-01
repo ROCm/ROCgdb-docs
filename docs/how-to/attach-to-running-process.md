@@ -138,6 +138,31 @@ Select a wave, see where it is, and print its values as you would in any kernel 
 (gdb) print <variable>
 ```
 
+Output captured on an AMD Instinct MI210 (gfx90a, wave size 64) for a kernel that loops on a counter named `iter`. The wave is thread 5 and the lane is 5. The `info lanes` table is cut to its first three of 64 rows:
+
+```text
+(gdb) thread 5
+[Switching to thread 5, lane 0 (AMDGPU Lane 1:1:1:1/0 (0,0,0)[0,0,0])]
+#0  spin_kernel (out=0x77d8ef200000) at spin.hip:10
+10	    iter++;
+(gdb) backtrace
+#0  spin_kernel (out=0x77d8ef200000) at spin.hip:10
+(gdb) info lanes
+  Id   State Target Id                              Frame
+* 0    A     AMDGPU Lane 1:1:1:1/0 (0,0,0)[0,0,0]   spin_kernel (out=0x77d8ef200000) at spin.hip:10
+  1    A     AMDGPU Lane 1:1:1:1/1 (0,0,0)[1,0,0]   spin_kernel (out=0x77d8ef200000) at spin.hip:10
+  2    A     AMDGPU Lane 1:1:1:1/2 (0,0,0)[2,0,0]   spin_kernel (out=0x77d8ef200000) at spin.hip:10
+  ...
+(gdb) lane 5
+[Switching to thread 5, lane 5 (AMDGPU Lane 1:1:1:1/5 (0,0,0)[5,0,0])]
+#0  spin_kernel (out=0x77d8ef200000) at spin.hip:10
+10	    iter++;
+(gdb) print iter
+$1 = 14923857
+```
+
+All lanes print the same `iter` here because every lane runs the same loop. On gfx11 and gfx12, a wave has 32 lanes instead of 64.
+
 **Expected result:** `backtrace` shows a frame in your kernel source, and the variables print values for the lane you selected.
 
 :::{admonition} If this fails
@@ -189,7 +214,7 @@ If ROCgdb never stops, the kernel isn't launched again. Press Ctrl+C, run `detac
 
 ## 6. Detach
 
-If you need a core file for later, save it before you detach. ROCgdb's `gcore` writes a core file with both CPU and GPU state, and it works while ROCgdb is attached to the process. Check that you have the disk space first, because the core file can be large. Save the core file, then detach:
+If you need a core file for later, save it before you detach. ROCgdb's `gcore` writes a core file with both CPU and GPU state, and it works while ROCgdb is attached to the process. Check that you have the disk space first, because the core file can be large, for example 870 MB for a stop in a kernel with 9,728 resident waves on an MI300X. Save the core file, then detach:
 
 ```text
 (gdb) gcore saxpy.core
