@@ -46,9 +46,11 @@ Troubleshoot a problem
 <div class="rocgdb-hero-art">
 
 :::{only} html
-<a href="_static/rocgdb-architecture.svg" target="_blank" rel="noopener" title="Open the diagram in a new tab"><img src="_static/rocgdb-architecture.svg" alt="Diagram of the ROCgdb stack. Your HIP application, the HIP and ROCm runtimes, the amdgpu driver, and the AMD GPU are stacked from top to bottom. Dashed arrows show ROCgdb reading state from each of the four layers."></a>
+```{raw} html
+:file: _static/rocgdb-architecture.svg
+```
 
-ROCgdb reads state at every level, from a host source line down to a single lane on the GPU.
+ROCgdb reads state at every level, from a host source line down to a single lane on the GPU. Select a layer to open a related page.
 :::
 
 </div>
@@ -74,9 +76,9 @@ ROCgdb is installed with ROCm, and you start it with the `rocgdb` command. If yo
 
 Prepare a debug build, stop in your first kernel, and learn what ROCgdb shows.
 
-{ref}`Debug your first HIP kernel →<rocgdb-first-hip-kernel>`
+{ref}`Debug your first HIP kernel<rocgdb-first-hip-kernel>`
 
-{ref}`GPU execution state →<rocgdb-gpu-execution-state>`
+{ref}`GPU execution state<rocgdb-gpu-execution-state>`
 ::::
 
 ::::{grid-item-card}
@@ -90,7 +92,7 @@ Prepare a debug build, stop in your first kernel, and learn what ROCgdb shows.
 
 Look at an application that's already running, without restarting it.
 
-{ref}`Attach to a running process →<rocgdb-attach>`
+{ref}`Attach to a running process<rocgdb-attach>`
 ::::
 
 ::::{grid-item-card}
@@ -104,9 +106,9 @@ Look at an application that's already running, without restarting it.
 
 Debug from an editor such as Visual Studio Code, or debug HIP kernels launched from Python.
 
-{ref}`Set up third-party tools →<setting-third-party>`
+{ref}`Set up third-party tools<setting-third-party>`
 
-{ref}`Debug Python kernel code →<debugging-python>`
+{ref}`Debug Python kernel code<debugging-python>`
 ::::
 
 ::::{grid-item-card}
@@ -120,11 +122,11 @@ Debug from an editor such as Visual Studio Code, or debug HIP kernels launched f
 
 Start from the symptom you saw, not a command name.
 
-{ref}`Troubleshoot a problem →<rocgdb-troubleshoot>`
+{ref}`Troubleshoot a problem<rocgdb-troubleshoot>`
 
-{ref}`Kernel breakpoint isn't hit →<rocgdb-troubleshoot-breakpoint-not-hit>`
+{ref}`Kernel breakpoint isn't hit<rocgdb-troubleshoot-breakpoint-not-hit>`
 
-{ref}`Wrong results or unexpected values →<rocgdb-troubleshoot-wrong-results>`
+{ref}`Wrong results or unexpected values<rocgdb-troubleshoot-wrong-results>`
 ::::
 :::::
 
@@ -147,17 +149,17 @@ ROCgdb debugs both halves of a ROCm application in one session: the host code ru
 **The ROCgdb user guide is the complete reference** for every command, the AMD GPU debugging model, and heterogeneous programs.
 
 :::{div} rocgdb-reference-links
-{ref}`Commands by task →<rocgdb-essential-commands>`
+{ref}`Commands by task<rocgdb-essential-commands>`
 
-{ref}`Known limitations and compatibility →<rocgdb-known-limitations>`
+{ref}`Known limitations and compatibility<rocgdb-known-limitations>`
 :::
 
 :::{div} rocgdb-reference-links
-<p><a href="ROCgdb/gdb/doc/gdb/AMD-GPU.html">Debugging on AMD GPU →</a></p>
+<p><a href="ROCgdb/gdb/doc/gdb/AMD-GPU.html">Debugging on AMD GPU</a></p>
 
-<p><a href="ROCgdb/gdb/doc/gdb/Heterogeneous-Debugging.html">Debugging heterogeneous programs →</a></p>
+<p><a href="ROCgdb/gdb/doc/gdb/Heterogeneous-Debugging.html">Debugging heterogeneous programs</a></p>
 
-<p><a href="ROCgdb/gdb/doc/gdb/index.html">Full user guide →</a></p>
+<p><a href="ROCgdb/gdb/doc/gdb/index.html">Full user guide</a></p>
 :::
 ::::
 

@@ -46,7 +46,7 @@
 @container (min-width: 56rem) {
   .rocgdb-hero {
     gap: 3rem;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31rem);
   }
 }
 
@@ -86,19 +86,17 @@
   white-space: nowrap;
 }
 
-.rocgdb-hero-art a {
-  cursor: zoom-in;
-  display: block;
-}
-
-.rocgdb-hero-art a:hover img {
-  opacity: 0.85;
-}
-
-.rocgdb-hero-art img {
+.rocgdb-hero-art svg {
   display: block;
   height: auto;
+  max-width: 100%;
   width: 100%;
+}
+
+/* Keyboard focus ring for the clickable diagram layers. */
+.rocgdb-hero-art svg a:focus-visible {
+  outline: 2px solid var(--pst-color-accent, #0051c6);
+  outline-offset: 2px;
 }
 
 .rocgdb-hero-art p {
@@ -137,6 +135,14 @@
 
 .rocgdb-card-number p {
   margin-bottom: 0.1rem !important;
+}
+
+/* Trailing arrow on "go to" links. The arrow is decorative, so it has empty
+   alternative text and screen readers skip it. */
+.rocgdb-tile a.reference::after,
+.rocgdb-reference-links a::after {
+  content: "\00a0\2192";
+  content: "\00a0\2192" / "";
 }
 
 /* Reference banner and closing link. */
