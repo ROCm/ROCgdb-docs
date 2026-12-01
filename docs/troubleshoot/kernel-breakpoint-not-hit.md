@@ -82,7 +82,7 @@ Breakpoint 1 (saxpy_kernel) pending.
 :::
 
 :::{tip}
-If you set the breakpoint on a source line in GPU code, it can resolve to an unexpected place, often in host code in the same file, until the runtime loads the GPU code objects. Set it by kernel function name instead.
+Prefer the kernel name. A line breakpoint in a kernel that hasn't loaded yet is normally pending, and it resolves at the launch. If the same source line also has code in a code object that's already loaded, for example the same file compiled into the executable and into a module, ROCgdb can place the breakpoint there first and stop in the wrong place until the kernel's code object loads.
 :::
 
 (rocgdb-bp-check-launch)=
@@ -145,7 +145,7 @@ If the kernel breakpoint is still `<PENDING>` after the launch ran, there are tw
 
 If any kernel in the application has already run, the runtime has loaded the code object, so breakpoints on its other kernels resolve. This is true with or without `HIP_ENABLE_DEFERRED_LOADING=0`.
 
-To make the kernel breakpoint resolve before the first kernel launches, ask the HIP runtime to load all GPU code objects at startup, then run the session again:
+To make the kernel breakpoint resolve before the first kernel launches, ask the HIP runtime to load the executable's GPU code objects at startup, then run the session again. This has no effect on code objects that load later, such as through `hipModuleLoad`:
 
 ```shell
 $ export HIP_ENABLE_DEFERRED_LOADING=0
@@ -154,7 +154,7 @@ $ rocgdb ./saxpy
 
 In the new session, run `set breakpoint pending on` and set the breakpoint again, or run `break main`, `run`, and then `break saxpy_kernel`.
 
-**Expected result:** All GPU code objects are loaded by the beginning of `main`, so the kernel breakpoint resolves before the kernel launches. When you stop at `main`, `info breakpoints` shows an address for the kernel breakpoint instead of `<PENDING>`.
+**Expected result:** The executable's GPU code objects are loaded by the beginning of `main`, so the kernel breakpoint resolves before the kernel launches, with one location per GPU. When you stop at `main`, `info breakpoints` shows an address for the kernel breakpoint instead of `<PENDING>`.
 
 :::{note}
 Turning off deferred loading has limits. If the application calls `fork`, it might crash. If the application embeds many GPU code objects, ROCgdb might report errors because of open file limits.
@@ -185,7 +185,7 @@ Find what you see in the first column.
   - Run `set breakpoint pending on`, then set the breakpoint again. In a script, put `set breakpoint pending on` at the top ({ref}`step 2 <rocgdb-bp-check-exists>`).
   - {ref}`Debug your first HIP kernel <rocgdb-first-hip-kernel>`
 * - A source-line breakpoint stops in an unexpected place
-  - The GPU code object that contains that line wasn't loaded when you set the breakpoint.
+  - The same source line also has code in a code object that was already loaded, for example in host code, so the breakpoint resolved there before the kernel's code object loaded.
   - Set the breakpoint by function name ({ref}`step 2 <rocgdb-bp-check-exists>`).
   - [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions)
 * - The program exits before the host launch line

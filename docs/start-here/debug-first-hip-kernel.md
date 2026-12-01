@@ -63,7 +63,7 @@ $ rocgdb ./saxpy
 
 ## 3. Set a kernel breakpoint
 
-The process hasn't started yet, so ROCgdb hasn't seen any GPU code. By default, the HIP runtime loads it only when the first kernel launches. Allow a pending breakpoint, so ROCgdb sets it when the code loads. Set the breakpoint by kernel function name, because a source-line breakpoint can resolve to the wrong place until the GPU code is loaded.
+The process hasn't started yet, so ROCgdb hasn't seen any GPU code. By default, the HIP runtime loads it only when the first kernel launches. Allow a pending breakpoint, so ROCgdb sets it when the code loads. Set the breakpoint by kernel function name, which stays pending until the GPU code loads and then resolves in the kernel.
 
 ```shell
 (gdb) set breakpoint pending on

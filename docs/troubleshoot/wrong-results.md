@@ -111,7 +111,7 @@ $2 = 232
 :::{admonition} If this fails
 
 * **It never stops.** Check that the work-item exists: when the kernel stops without the condition, `print gridDim.x` and `print blockDim.x` should be large enough. If they are, see {ref}`Kernel breakpoint isn't hit <rocgdb-troubleshoot-breakpoint-not-hit>`.
-* **`No symbol "blockIdx" in current context.`** Your ROCgdb is older than ROCm 7.11, which added the HIP built-in variables. Set the breakpoint on a line after the kernel computes its index, and use that variable instead. Load the GPU code at startup so that the line breakpoint resolves correctly: start ROCgdb with `HIP_ENABLE_DEFERRED_LOADING=0`, then run `break main.hip:<line> if global_idx == 1000`.
+* **`No symbol "blockIdx" in current context.`** Your ROCgdb is older than ROCm 7.11, which added the HIP built-in variables. Set the breakpoint on a line after the kernel computes its index, and use that variable instead, for example `break main.hip:<line> if global_idx == 1000`. ROCgdb keeps a line breakpoint in a kernel pending until the GPU code loads, then resolves it.
 :::
 
 :::{tip}

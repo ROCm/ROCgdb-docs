@@ -164,7 +164,7 @@ These limitations affect how you stop, step, and watch values in a kernel.
   - What to do instead
 * - Set a breakpoint in a kernel before the kernel has launched
   - Needs setup
-  - Run `set breakpoint pending on`, then set the breakpoint by kernel name, not by source line. Or start ROCgdb with `HIP_ENABLE_DEFERRED_LOADING=0`. See {ref}`Kernel breakpoint isn't hit <rocgdb-troubleshoot-breakpoint-not-hit>`.
+  - Run `set breakpoint pending on`, then set the breakpoint by kernel name. A line breakpoint is normally pending until the launch, but it can stop in the wrong place if the same line also has code in a code object that's already loaded. To resolve a breakpoint in the executable's kernels before the first launch, start ROCgdb with `HIP_ENABLE_DEFERRED_LOADING=0`. That doesn't affect code objects that load later, such as through `hipModuleLoad`. See {ref}`Kernel breakpoint isn't hit <rocgdb-troubleshoot-breakpoint-not-hit>`.
 * - Continue quickly when thousands of waves hit the same breakpoint
   - Limited
   - Use `break -lane 0` with `set scheduler-locking on`, which stops one lane and is cheaper than stopping every wave. `tbreak` also reduces the number of hits ROCgdb reports, not the number of waves that halt: many waves can still stop at the breakpoint address, and ROCgdb continues them when you resume. See [breakpoints on heterogeneous lanes](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Heterogeneous-Debugging.html#break-commands).

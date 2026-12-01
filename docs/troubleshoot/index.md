@@ -35,7 +35,7 @@ The application runs to completion without stopping at your breakpoint.
 
 ROCgdb stops somewhere other than the line you set.
 
-1. Set the breakpoint by kernel function name instead of by source line, with `set breakpoint pending on` first. See {ref}`Check that the breakpoint exists <rocgdb-bp-check-exists>`.
+1. Set the breakpoint by kernel function name instead of by source line, with `set breakpoint pending on` first. A line breakpoint in a kernel that hasn't loaded yet is normally pending and resolves at the launch, but it can stop in the wrong place if the same line also has code in a code object that's already loaded. See {ref}`Check that the breakpoint exists <rocgdb-bp-check-exists>`.
 2. If the source line is wrong or unavailable, rebuild with `-ggdb -O0` and start a new session. See {ref}`Confirm the build has debug information <rocgdb-bp-check-build>`.
 
 ### The program exits before the kernel runs
