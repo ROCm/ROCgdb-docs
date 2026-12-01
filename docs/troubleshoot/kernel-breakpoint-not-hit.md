@@ -126,6 +126,15 @@ The launch doesn't run on the first `next`. In the example, three `next` command
 
 **Expected result:** ROCgdb stops in the kernel, or `info breakpoints` now shows an address for the kernel breakpoint instead of `<PENDING>`.
 
+Output captured on an AMD Instinct MI300X (gfx942) after the third `next`. Breakpoint 1 is the kernel breakpoint and breakpoint 2 is the host breakpoint on the launch line. The addresses and line numbers depend on your system and the version of the example:
+
+```text
+Num     Type           Disp Enb Address            What
+1       breakpoint     keep y   0x00007fffeb611cc4 in saxpy_kernel(float, float const*, float*, unsigned int) at main.hip:39
+2       breakpoint     keep y   0x00005555555615b8 in main() at main.hip:86
+	breakpoint already hit 1 time
+```
+
 :::{admonition} If this fails
 
 * **The kernel breakpoint still shows `<PENDING>` after the launch ran.** The kernel might be in a separate code object that loads later, for example through the module API `hipModuleLoad` or in a library. The breakpoint stays pending until that code object loads. Go to {ref}`step 4 <rocgdb-bp-check-deferred>`.
