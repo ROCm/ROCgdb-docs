@@ -9,7 +9,8 @@ Install ROCm Debugger (ROCgdb)
 ******************************
 
 Before you begin, verify that your system is supported. For more information,
-see :ref:`ROCm Core SDK components <rocm:release-components>`.
+see the :doc:`ROCm compatibility matrix
+<rocm:compatibility/compatibility-matrix>`.
 
 For advanced workflows, source builds, or custom configurations, see
 `Build the AMD ROCm Debugger <https://github.com/ROCm/ROCgdb/blob/amd-staging/README-ROCM.md#build-the-amd-rocm-debugger>`__.
