@@ -1,20 +1,21 @@
 digraph G {
 @graph; @edge; @base;
+nodesep=0.25; ranksep=0.5;
 
 node [@dark];
 start [label="ROCgdb doesn't do\nwhat you expect"];
 
 node [@decision];
-c1 [label="1. Does info agents list\nyour GPU with state A?"];
+c1 [label="1. Does info agents\nlist your GPU with\nstate A?"];
 n1 [label="Is your GPU listed\nwith state U?"];
-c2 [label="Is its architecture in\nthe supported list?"];
-c3 [label="3. Is the GPU code built with -ggdb -O0\nand Code Object V3 or later?"];
-c4 [label="4. Does a row in the\nlimitations tables match?"];
+c2 [label="Is its architecture\nin the supported list?"];
+c3 [label="3. Is the GPU code built\nwith -ggdb -O0 and\nCode Object V3 or later?"];
+c4 [label="4. Does a row in the\nlimitations tables\nmatch?"];
 
 node [@action];
-f2 [label="2. Read the amd-dbgapi warnings and\nfix the driver, firmware, or runtime"];
-f3 [label="Rebuild with your current ROCm compiler and\n-ggdb -O0. This also fixes the\nELF file ABI version (0) error"];
-f0 [label="Run rocminfo outside ROCgdb. Fix the ROCm install\nif it lists no gfx agent. Otherwise check\nROCR_VISIBLE_DEVICES, HIP_VISIBLE_DEVICES,\nand the container device mapping"];
+f2 [label="2. Read the amd-dbgapi\nwarnings and fix the\ndriver, firmware, or\nruntime"];
+f3 [label="Rebuild with your\ncurrent ROCm compiler\nand -ggdb -O0. This\nalso fixes the ELF file\nABI version (0) error"];
+f0 [label="Run rocminfo outside\nROCgdb. Fix the ROCm\ninstall if it lists no gfx\nagent. Otherwise check\nROCR_VISIBLE_DEVICES,\nHIP_VISIBLE_DEVICES,\nand the container\ndevice mapping"];
 
 node [@done];
 yes [label="Use the workaround\nin that row"];
@@ -23,12 +24,13 @@ unsup [label="No workaround\non that GPU"];
 
 start -> c1 [weight=10];
 c1 -> n1 [@no];
+// The No label sits at the tail so the step 2 loop-back arrow doesn't run through it.
+n1 -> f0 [taillabel=<<TABLE BORDER="0" CELLPADDING="4" CELLSPACING="0"><TR><TD><B>No</B></TD></TR></TABLE>>, labeldistance=3.2, labelangle=-30];
 n1 -> c2 [@yes];
-n1 -> f0 [@no];
-f0 -> c1;
+f0 -> c1 [tailport=n, headport=w];
 c2 -> f2 [@yes];
 c2 -> unsup [@no];
-f2 -> c1;
+f2 -> c1 [tailport=n, headport=w];
 c1 -> c3 [@yes, weight=10];
 c3 -> f3 [@no];
 f3 -> c3;

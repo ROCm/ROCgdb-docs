@@ -9,7 +9,7 @@ myst:
 
 # Troubleshoot ROCgdb problems
 
-Find the checks that match what you see.
+Find the ROCgdb checks that match what you see: a kernel breakpoint that never stops, wrong output values, or a GPU that ROCgdb doesn't list.
 
 ## Kernel breakpoint problems
 
