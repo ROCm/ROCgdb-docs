@@ -29,16 +29,16 @@ The application runs to completion without stopping at your breakpoint. Work thr
 
 ROCgdb stops somewhere other than the line you set. Start with these checks:
 
-1. {ref}`Check that the breakpoint exists <rocgdb-bp-check-exists>`
-2. {ref}`Confirm the build has debug information <rocgdb-bp-check-build>`
+* {ref}`Check that the breakpoint exists <rocgdb-bp-check-exists>`
+* {ref}`Confirm the build has debug information <rocgdb-bp-check-build>`
 
 ### The program exits before the kernel runs
 
 The application ends before it reaches your kernel. Start with these checks:
 
-1. {ref}`Confirm the application reaches the kernel launch <rocgdb-bp-check-launch>`
-2. {ref}`Check that ROCgdb can see your GPU <rocgdb-kl-check-gpu>`
-3. {ref}`Read the startup warnings <rocgdb-kl-warnings>`
+* {ref}`Confirm the application reaches the kernel launch <rocgdb-bp-check-launch>`
+* {ref}`Check that ROCgdb can see your GPU <rocgdb-kl-check-gpu>`
+* {ref}`Read the startup warnings <rocgdb-kl-warnings>`
 
 For all the steps and the evidence to include in an issue, see {ref}`rocgdb-troubleshoot-breakpoint-not-hit`.
 
