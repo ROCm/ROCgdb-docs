@@ -164,6 +164,10 @@ html_theme_options = {
     "use_repository_button": True,
     "use_issues_button": True,
     "use_download_button": True,
+    # Expand the second level of the left nav on page load, so the Troubleshoot
+    # child pages are visible without opening the chevron. Only Troubleshoot has
+    # children today; any section that gains child pages will also open by default.
+    "show_nav_level": 2,
 }
 
 # Embed the ROCgdb commit + version in each Sphinx page's <head> (visible in
