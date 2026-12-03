@@ -56,7 +56,7 @@ Other GPUs show the same columns, for example `gfx1100` and `AMD Radeon Pro W790
 
 :::{admonition} If this fails
 
-* **The GPU shows `U`.** ROCgdb can't debug it. Check that its **Architecture** value is listed in the {doc}`ROCm compatibility matrix <rocm:compatibility/compatibility-matrix>`. If it isn't listed, there's no workaround on that GPU. If it's listed, the driver or firmware is the problem: go to {ref}`step 2 <rocgdb-kl-warnings>`.
+* **The GPU shows `U`.** ROCgdb can't debug it. Check that its **Architecture** value is listed in the {doc}`ROCm compatibility matrix <rocm:compatibility/compatibility-matrix>`. A new GPU, for example gfx1250, might not be in the matrix yet, so also check the {gdb-guide}`architectures list <AMD-GPU.html#AMD-GPU-Architectures>` in the ROCgdb user guide. If it's in neither list, there's no workaround on that GPU. If it's in either list, the driver or firmware is the problem: go to {ref}`step 2 <rocgdb-kl-warnings>`.
 * **No GPUs are listed, or the program exits before the breakpoint.** The application can't see a GPU. Run `rocminfo` outside ROCgdb. If it lists no `gfx` agent, fix the ROCm installation first. See {ref}`Install ROCm Debugger (ROCgdb) <rocgdb-installation>`. If `rocminfo` lists the GPU, check that `ROCR_VISIBLE_DEVICES` and `HIP_VISIBLE_DEVICES` aren't set to hide it. In a container, check the device mapping in the limitations table in {ref}`step 4 <rocgdb-kl-limitations>`.
 :::
 
@@ -141,7 +141,7 @@ These limitations affect how you set up the system and start ROCgdb.
   - On some GPUs, such as gfx908, only one debugged process can use a GPU. Run each session in its own container with a different set of GPUs.
 * - Debug several programs that use the GPU in one ROCgdb session
   - Limited
-  - Works on gfx90a, gfx942, gfx1100, and gfx1201. Not supported on gfx900, gfx906, gfx908, gfx1010, gfx1011, gfx1012, gfx1030, gfx1031, and gfx1032, which allow only one debugged process per GPU (see the previous row). Other GPUs are untested.
+  - Works on gfx90a, gfx942, gfx1100, and gfx1201. Not supported on gfx900, gfx906, gfx908, and gfx10 GPUs, which allow only one debugged process per GPU (see the previous row). Other GPUs are untested.
 * - Debug remotely with `gdbserver`
   - Not supported
   - Run ROCgdb on the machine that has the GPU, for example in an SSH session.
