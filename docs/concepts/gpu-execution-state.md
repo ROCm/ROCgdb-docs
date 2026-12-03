@@ -109,7 +109,7 @@ ROCgdb doesn't talk to the GPU directly. It works through the ROCm components in
 * - **ROCgdb**
   - The debugger you run: GDB with support for AMD GPU code objects, waves and lanes added.
   - `rocgdb --version`, and every `(gdb)` command.
-* - **AMD Debugger API library (ROCdbgapi)**
+* - **{doc}`AMD Debugger API library (ROCdbgapi) <rocdbgapi:index>`**
   - The library ROCgdb uses to read and control GPU state. It's installed with ROCm in the `amdrocm-debugger` package, which also provides ROCgdb and the ROCr debug agent.
   - Warnings that mention `amd-dbgapi` or `AMD GPU`. Run `set debug amd-dbgapi-lib log-level info` to see its diagnostic messages.
 * - **AMD Code Object Manager library (ROCcomgr)**
@@ -118,10 +118,10 @@ ROCgdb doesn't talk to the GPU directly. It works through the ROCm components in
 * - **amdgpu driver (`/dev/kfd` interface)**
   - Provides the debug interface that ROCdbgapi uses to read and control the GPU.
   - A warning at startup if the driver's version or debug support is outside the range ROCgdb supports, and no GPU can be debugged.
-* - **ROCm runtime (ROCr), which HIP sits on**
+* - **{doc}`ROCm runtime (ROCr) <rocr-runtime:index>`, which {doc}`HIP <hip:index>` sits on**
   - Loads your kernels onto the GPU and publishes the list of loaded code objects in the process. It registers the list's address with the driver, and ROCdbgapi reads the list from the process's memory.
   - ROCgdb sees GPU code only after the runtime has loaded it. A warning if the runtime's version isn't supported.
-* - **ROCm compiler (`amdclang++`)**
+* - **{doc}`ROCm compiler <llvm-project:index>` (`amdclang++`)**
   - Produces the debug information ROCgdb reads. Build with `-ggdb` and `-O0`.
   - `<optimized out>` values or missing source lines if the build doesn't have it.
 * - `roccoremerge`

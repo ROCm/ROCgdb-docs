@@ -28,7 +28,7 @@ To start debugging Python code, follow these steps:
 
 4. Select **Python C++ Debugger Custom** option in the configurations. It launches the Python Debugger and attaches gdb to the Python process.
 
-5. Verify the (gdb) Attach configuration. If the attach fails with ``ptrace: Operation not permitted``, the kernel's Yama ``ptrace_scope`` setting is blocking it. Ask your administrator to allow ptrace attach.
+5. Verify the (gdb) Attach configuration. If the attach fails with ``ptrace: Operation not permitted``, the kernel's Yama ``ptrace_scope`` setting is blocking it. On a machine you administer, you can allow attach until the next reboot with ``echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope``. This lets any of your processes attach to any other process you own, so set it back to ``1`` when you're done. Otherwise, ask your administrator. For details, see :ref:`Attach to a running process <rocgdb-attach-attach>`.
 
 6. You can now see the Python Debugger and gdb threads in the **CALL STACK** window. The **Breakpoint** window works for both and is easy to navigate.
 
