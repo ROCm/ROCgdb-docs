@@ -61,7 +61,7 @@ ROCgdb reads state at every level, from a host source line down to a single lane
 
 ROCgdb is installed with ROCm, and you start it with the `rocgdb` command. If you haven't installed it yet, {ref}`do that first <rocgdb-installation>`. On Windows, use the separately released [AMD ROCm debugger for Windows](https://rocm.docs.amd.com/projects/install-on-windows/en/latest/how-to/debugger-windows.html).
 
-:::::{grid} 1 2 2 4
+:::::{grid} 1 1 3 3
 :gutter: 3
 :class-container: rocgdb-tiles
 
@@ -90,21 +90,9 @@ Prepare a debug build, stop in your first kernel, and learn what ROCgdb shows.
 
 **Debug tasks**
 
-Look at an application that's already running, without restarting it.
+Look at an application that's already running, debug from an editor such as Visual Studio Code, or debug HIP kernels launched from Python.
 
 {ref}`Attach to a running process<rocgdb-attach>`
-::::
-
-::::{grid-item-card}
-:class-card: rocgdb-tile
-
-:::{div} rocgdb-card-number
-03
-:::
-
-**Debug with other tools**
-
-Debug from an editor such as Visual Studio Code, or debug HIP kernels launched from Python.
 
 {ref}`Set up third-party tools<setting-third-party>`
 
@@ -115,7 +103,7 @@ Debug from an editor such as Visual Studio Code, or debug HIP kernels launched f
 :class-card: rocgdb-tile
 
 :::{div} rocgdb-card-number
-04
+03
 :::
 
 **Troubleshoot**
