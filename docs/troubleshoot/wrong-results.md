@@ -54,7 +54,7 @@ HIP API call failed with error hipErrorInvalidDevice (101): invalid device ordin
 The $_hiperr convenience variable holds the error number.
 ```
 
-Run `backtrace` to see which call in your code failed, and fix that call first. See {gdb-guide}`catch hiperr <Set-Catchpoints.html#index-catch-hiperr>`.
+Run `backtrace` to see which call in your code failed, and fix that call first. See {gdb-guide}`catch hiperr <Set-Catchpoints.html#catch-hiperr>`.
 :::
 
 (rocgdb-wr-find-workitem)=
@@ -231,7 +231,7 @@ Find what you see in the first column.
 * - `hit Catchpoint 1 (HIP error)`
   - A HIP API call failed.
   - Run `backtrace` and fix that call ({ref}`step 1 <rocgdb-wr-check-hiperr>`).
-  - {gdb-guide}`catch hiperr <Set-Catchpoints.html#index-catch-hiperr>`
+  - {gdb-guide}`catch hiperr <Set-Catchpoints.html#catch-hiperr>`
 * - A conditional breakpoint never stops
   - The condition is never true, or that work-item isn't launched.
   - Check `gridDim` and `blockDim` ({ref}`step 3 <rocgdb-wr-stop-workitem>`).
