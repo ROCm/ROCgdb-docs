@@ -42,8 +42,6 @@ Build the HIP application so that source lines and variables are available to th
 $ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I../../Common main.hip -o saxpy
 ```
 
-If you build with `hipcc`, use the same options: `hipcc -ggdb -O0 -I../../Common main.hip -o saxpy`.
-
 **Expected result:** The `saxpy` binary exists and still runs: `./saxpy` prints the usual host-side result.
 
 :::{admonition} If this fails

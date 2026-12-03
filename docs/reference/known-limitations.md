@@ -141,7 +141,7 @@ These limitations affect how you set up the system and start ROCgdb.
   - On some GPUs, such as gfx908, only one debugged process can use a GPU. Run each session in its own container with a different set of GPUs.
 * - Debug several programs that use the GPU in one ROCgdb session
   - Limited
-  - When ROCgdb halts GPU waves in one program, the other programs might not be able to run GPU waves.
+  - Works on gfx90a, gfx942, gfx1100, and gfx1201. Not supported on gfx900, gfx906, gfx908, gfx1010, gfx1011, gfx1012, gfx1030, gfx1031, and gfx1032, which allow only one debugged process per GPU (see the previous row). Other GPUs are untested.
 * - Debug remotely with `gdbserver`
   - Not supported
   - Run ROCgdb on the machine that has the GPU, for example in an SSH session.

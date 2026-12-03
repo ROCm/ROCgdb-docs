@@ -28,7 +28,7 @@ Work through the steps in order. Each one rules out a common cause.
 
 ## 1. Confirm the build has debug information
 
-If your build already uses `-ggdb -O0`, skip to {ref}`step 2 <rocgdb-bp-check-exists>`. Otherwise, rebuild with debug information (`-ggdb`) and no optimization (`-O0`), with `amdclang++` or `hipcc`, and start a new ROCgdb session.
+If your build already uses `-ggdb -O0`, skip to {ref}`step 2 <rocgdb-bp-check-exists>`. Otherwise, rebuild with debug information (`-ggdb`) and no optimization (`-O0`), with `amdclang++`, and start a new ROCgdb session.
 
 ```shell
 $ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I../../Common main.hip -o saxpy
