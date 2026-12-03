@@ -1,15 +1,15 @@
 ---
 myst:
   html_meta:
-    "description lang=en": "Check whether ROCgdb supports your GPU and setup, read amd-dbgapi startup warnings, and find known limitations and workarounds before you spend time debugging."
-    "keywords": "ROCgdb known limitations, supported GPUs, amd-dbgapi warning, watchpoints, attach, core dump, workaround"
+    "description lang=en": "Check whether ROCgdb can debug your GPU, read amd-dbgapi startup warnings, and find known limitations and workarounds before you spend time debugging."
+    "keywords": "ROCgdb known limitations, GPU not listed, amd-dbgapi warning, watchpoints, attach, core dump, workaround"
 ---
 
 (rocgdb-known-limitations)=
 
-# Known limitations and compatibility
+# Known limitations
 
-Find out whether ROCgdb supports your GPU and setup, and whether what you're trying to do is a known limitation, before you spend time on it.
+Find out whether ROCgdb can debug your GPU and setup, and whether what you're trying to do is a known limitation, before you spend time on it.
 
 ## When to use this page
 
@@ -56,7 +56,7 @@ Other GPUs show the same columns, for example `gfx1100` and `AMD Radeon Pro W790
 
 :::{admonition} If this fails
 
-* **The GPU shows `U`.** ROCgdb can't debug it. Find its **Architecture** value in the {ref}`GPU architectures table <rocgdb-kl-supported>`. If it isn't listed, there's no workaround on that GPU. If it's listed, the driver or firmware is the problem: go to {ref}`step 2 <rocgdb-kl-warnings>`.
+* **The GPU shows `U`.** ROCgdb can't debug it. Check that its **Architecture** value is listed in the {doc}`ROCm compatibility matrix <rocm:compatibility/compatibility-matrix>`. If it isn't listed, there's no workaround on that GPU. If it's listed, the driver or firmware is the problem: go to {ref}`step 2 <rocgdb-kl-warnings>`.
 * **No GPUs are listed, or the program exits before the breakpoint.** The application can't see a GPU. Run `rocminfo` outside ROCgdb. If it lists no `gfx` agent, fix the ROCm installation first. See {ref}`Install ROCm Debugger (ROCgdb) <rocgdb-installation>`. If `rocminfo` lists the GPU, check that `ROCR_VISIBLE_DEVICES` and `HIP_VISIBLE_DEVICES` aren't set to hide it. In a container, check the device mapping in the limitations table in {ref}`step 4 <rocgdb-kl-limitations>`.
 :::
 
@@ -270,58 +270,6 @@ These limitations affect source languages and other tools.
 ```
 
 A few rarer restrictions, such as `DX10_CLAMP` and arithmetic exceptions, and code after `s_sendmsg sendmsg(MSG_DEALLOC_VGPRS)`, are listed in {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>`.
-
-(rocgdb-kl-supported)=
-
-## Supported hosts, GPUs, and languages
-
-This section lists the host operating system, GPU architectures, and source languages that ROCgdb supports.
-
-### Host
-
-Linux on x86-64. ROCgdb for Windows is released separately, with its own documentation and support matrix; see [AMD ROCm debugger for Windows](https://rocm.docs.amd.com/projects/install-on-windows/en/latest/how-to/debugger-windows.html).
-
-### GPU architectures
-
-ROCgdb supports the following GPU architectures.
-
-```{list-table}
-:header-rows: 1
-
-* - Family
-  - Architectures
-* - gfx9
-  - gfx900 (Vega 10), gfx906 (Vega 7nm), gfx908 (AMD Instinct MI100), gfx90a (AMD Instinct MI200 Series), gfx942 (AMD Instinct MI300X, MI300A), gfx950 (AMD Instinct MI350X, MI355X)
-* - gfx10
-  - gfx1010, gfx1011, gfx1012, gfx1030, gfx1031, gfx1032
-* - gfx11
-  - gfx1100 (AMD Radeon PRO W7900, AMD Radeon RX 7900 XTX and XT), gfx1101 (AMD Radeon RX 7800 XT, 7700 XT), gfx1102 (AMD Radeon RX 7600), gfx1150 (AMD Radeon 890M), gfx1151 (AMD Radeon 8060S), gfx1153, gfx1170, gfx1171, gfx1172
-* - gfx12
-  - gfx1200 (AMD Radeon RX 9060), gfx1201 (AMD Radeon RX 9070, 9070 XT), gfx1250
-* - Generic targets
-  - gfx9-generic, gfx9-4-generic, gfx10-1-generic, gfx10-3-generic, gfx11-generic, gfx11-7-generic, gfx12-generic, gfx12-5-generic
-```
-
-Example products are from LLVM's [AMDGPU processors table](https://llvm.org/docs/AMDGPUUsage.html#processors), which lists more. On your system, `info agents` shows the product name in the **Device Name** column. ROCgdb reports `gfx1250` for both plain and strict-compiled code; `gfx1250-strict` is a compiler target name, not a name that appears in `info agents`. Some features don't work on every architecture. See {ref}`step 4 <rocgdb-kl-limitations>`, and the {gdb-guide}`architectures list in the ROCgdb user guide <AMD-GPU.html#AMD-GPU-Architectures>`.
-
-### Source languages
-
-ROCgdb supports the following source languages.
-
-```{list-table}
-:header-rows: 1
-
-* - Language
-  - Support
-* - HIP
-  - Supported. Work-items map to lanes in a wave.
-* - Assembly
-  - Assembly code kernels are supported.
-* - OpenCL, Fortran, and others
-  - Breakpoints, stepping, registers, and memory work, but values aren't printed with language-aware formatting. The code must be built for Code Object V3 or later with DWARF 4 debug information.
-```
-
-See {gdb-guide}`source languages <AMD-GPU.html#AMD-ROCm-Source-Languages>` in the ROCgdb user guide.
 
 ## Interpret what you see
 

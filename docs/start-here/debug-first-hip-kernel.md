@@ -22,7 +22,7 @@ Each ROCgdb concept, such as a GPU wave appearing as a GDB thread, is explained 
 ## Prerequisites
 
 * ROCgdb is installed and on your `PATH`. See {ref}`rocgdb-installation`.
-* Your system has a {ref}`supported AMD GPU <rocgdb-kl-supported>`.
+* Your system has an AMD GPU listed in the {doc}`ROCm compatibility matrix <rocm:compatibility/compatibility-matrix>`.
 * You have the [saxpy](https://github.com/ROCm/rocm-examples/tree/amd-staging/HIP-Basic/saxpy) example from the ROCm examples repository. The commands on this page assume the `saxpy` example directory, where the kernel is named `saxpy_kernel`:
 
   ```shell
@@ -102,7 +102,7 @@ The line numbers depend on the version of the example. On wave32 GPUs, such as g
 
 :::{admonition} If this fails
 
-If the application runs to completion without stopping, check debug symbols, breakpoint resolution, and whether the kernel launched. A {ref}`supported AMD GPU <rocgdb-kl-supported>` must be visible to the application. If it isn't, the application exits with a HIP error before it launches the kernel. See {ref}`rocgdb-troubleshoot-breakpoint-not-hit`.
+If the application runs to completion without stopping, check debug symbols, breakpoint resolution, and whether the kernel launched. A {doc}`supported AMD GPU <rocm:compatibility/compatibility-matrix>` must be visible to the application. If it isn't, the application exits with a HIP error before it launches the kernel. See {ref}`rocgdb-troubleshoot-breakpoint-not-hit`.
 :::
 
 (rocgdb-first-hip-kernel-select-wave)=

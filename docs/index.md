@@ -59,7 +59,7 @@ ROCgdb reads state at every level, from a host source line down to a single lane
 
 ## Where to start
 
-ROCgdb is installed with ROCm, and you start it with the `rocgdb` command. If you haven't installed it yet, {ref}`do that first <rocgdb-installation>`. Check that your GPU and OS are {ref}`supported <rocgdb-kl-supported>`. On Windows, use the separately released [AMD ROCm debugger for Windows](https://rocm.docs.amd.com/projects/install-on-windows/en/latest/how-to/debugger-windows.html).
+ROCgdb is installed with ROCm, and you start it with the `rocgdb` command. If you haven't installed it yet, {ref}`do that first <rocgdb-installation>`. Check that your GPU and OS are supported in the {doc}`ROCm compatibility matrix <rocm:compatibility/compatibility-matrix>`. On Windows, use the separately released [AMD ROCm debugger for Windows](https://rocm.docs.amd.com/projects/install-on-windows/en/latest/how-to/debugger-windows.html).
 
 :::::{grid} 1 1 3 3
 :gutter: 3
@@ -137,7 +137,7 @@ ROCgdb debugs both halves of a ROCm application in one session: the host code ru
 :::{div} rocgdb-reference-links
 {ref}`Commands by task<rocgdb-essential-commands>`
 
-{ref}`Known limitations and compatibility<rocgdb-known-limitations>`
+{ref}`Known limitations<rocgdb-known-limitations>`
 :::
 
 :::{div} rocgdb-reference-links
