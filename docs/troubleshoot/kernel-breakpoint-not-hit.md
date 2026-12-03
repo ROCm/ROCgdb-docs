@@ -196,7 +196,7 @@ Find what you see in the first column.
 * - A source-line breakpoint stops in an unexpected place
   - The same source line also has code in a code object that was already loaded, for example in host code, so the breakpoint resolved there before the kernel's code object loaded.
   - Set the breakpoint by function name ({ref}`step 2 <rocgdb-bp-check-exists>`).
-  - [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions)
+  - {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>`
 * - The program exits before the host launch line
   - The kernel is never launched, for example because of a HIP runtime error.
   - Read the program's output and fix the error in the application or the environment ({ref}`step 3 <rocgdb-bp-check-launch>`).
@@ -208,7 +208,7 @@ Find what you see in the first column.
 * - The breakpoint stays pending after the kernel should have run
   - The GPU code object that contains the kernel never loaded. This happens when the kernel is in a separate code object that's loaded later, such as through the module API or a library.
   - Check the kernel name, and check that the code object loads ({ref}`step 4 <rocgdb-bp-check-deferred>`). `HIP_ENABLE_DEFERRED_LOADING=0` only makes the breakpoint resolve before the first launch. It doesn't help when the code object itself loads later.
-  - [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions)
+  - {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>`
 ```
 
 ## Report a problem

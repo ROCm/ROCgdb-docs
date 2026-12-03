@@ -16,7 +16,7 @@ Find the work-item that computes a wrong value, stop only that work-item, and fi
 Use this page when your kernel runs to completion but some output values are wrong, or when a value you print in ROCgdb isn't what you expect.
 
 * If the kernel never stops at your breakpoint, see {ref}`Kernel breakpoint isn't hit <rocgdb-troubleshoot-breakpoint-not-hit>`.
-* If the application crashes with a memory access fault, see [memory violation reporting](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Memory-Violation-Reporting).
+* If the application crashes with a memory access fault, see {gdb-guide}`memory violation reporting <AMD-GPU.html#AMD-GPU-Memory-Violation-Reporting>`.
 
 ## Prerequisites
 
@@ -54,7 +54,7 @@ HIP API call failed with error hipErrorInvalidDevice (101): invalid device ordin
 The $_hiperr convenience variable holds the error number.
 ```
 
-Run `backtrace` to see which call in your code failed, and fix that call first. See [catch hiperr](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Set-Catchpoints.html#index-catch-hiperr).
+Run `backtrace` to see which call in your code failed, and fix that call first. See {gdb-guide}`catch hiperr <Set-Catchpoints.html#index-catch-hiperr>`.
 :::
 
 (rocgdb-wr-find-workitem)=
@@ -231,11 +231,11 @@ Find what you see in the first column.
 * - `hit Catchpoint 1 (HIP error)`
   - A HIP API call failed.
   - Run `backtrace` and fix that call ({ref}`step 1 <rocgdb-wr-check-hiperr>`).
-  - [catch hiperr](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Set-Catchpoints.html#index-catch-hiperr)
+  - {gdb-guide}`catch hiperr <Set-Catchpoints.html#index-catch-hiperr>`
 * - A conditional breakpoint never stops
   - The condition is never true, or that work-item isn't launched.
   - Check `gridDim` and `blockDim` ({ref}`step 3 <rocgdb-wr-stop-workitem>`).
-  - [Breakpoints on lanes](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Heterogeneous-Debugging.html#break-commands)
+  - {gdb-guide}`Breakpoints on lanes <Heterogeneous-Debugging.html#break-commands>`
 * - An input to the kernel is already wrong
   - The bug is in a copy or an earlier kernel.
   - Check the copy, or repeat from {ref}`step 2 <rocgdb-wr-find-workitem>` in the earlier kernel.
@@ -251,7 +251,7 @@ Find what you see in the first column.
 * - `Warning: precise memory violation signal reporting is not enabled` and a `SIGSEGV`
   - The kernel accessed bad memory. The reported line might not be the one that did it.
   - Run `set amdgpu precise-memory on`, then `run` again.
-  - [Memory violation reporting](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Memory-Violation-Reporting)
+  - {gdb-guide}`Memory violation reporting <AMD-GPU.html#AMD-GPU-Memory-Violation-Reporting>`
 * - A `__shared__` variable shows address `0x0`
   - Known limitation.
   - No workaround. Print the values that are computed from it instead.
@@ -259,7 +259,7 @@ Find what you see in the first column.
 * - Output is wrong only in an optimized build
   - The bug might depend on optimization, and ROCgdb can't show reliable values at `-O1` and higher.
   - Include both compile commands. If the problem is specific to AMD GPUs, or you're not sure, report it to [ROCm/llvm-project issues](https://github.com/ROCm/llvm-project/issues). Report other compiler problems to [upstream LLVM issues](https://github.com/llvm/llvm-project/issues).
-  - [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions)
+  - {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>`
 ```
 
 ## Report a problem
@@ -297,4 +297,4 @@ You've found the line that produces the wrong value or the write that overwrites
 * {ref}`Debug your first HIP kernel <rocgdb-first-hip-kernel>`
 * {ref}`GPU execution state in ROCgdb <rocgdb-gpu-execution-state>`
 * {ref}`Commands by task: print kernel data <rocgdb-commands-print>`
-* [Lane commands in the ROCgdb user guide](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Heterogeneous-Debugging.html#lane-ID)
+* {gdb-guide}`Lane commands in the ROCgdb user guide <Heterogeneous-Debugging.html#lane-ID>`

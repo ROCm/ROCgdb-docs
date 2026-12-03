@@ -88,7 +88,7 @@ When ROCgdb can't debug a GPU, it prints a warning and keeps running, so you mig
   - End the other debugging session, or give each session its own GPUs (see the container row in {ref}`step 4 <rocgdb-kl-limitations>`).
 ```
 
-These messages are described in [Device driver and ROCm runtime](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Device-Driver-and-AMD-ROCm-Runtime).
+These messages are described in {gdb-guide}`Device driver and ROCm runtime <AMD-GPU.html#AMD-GPU-Device-Driver-and-AMD-ROCm-Runtime>`.
 
 **Expected result:** A new session prints no `amd-dbgapi` warnings, and `info agents` shows your GPU with state `A`.
 
@@ -113,7 +113,7 @@ If ROCgdb reports `ELF file ABI version (0) is not supported`, the GPU code is o
 
 ## 4. Check the known limitations
 
-These limitations apply to this release of ROCgdb. Find the row that matches what you're trying to do. The tables cover the common ones. The full list is in [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions) in the ROCgdb user guide.
+These limitations apply to this release of ROCgdb. Find the row that matches what you're trying to do. The tables cover the common ones. The full list is in {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>` in the ROCgdb user guide.
 
 The **Status** column uses three values:
 
@@ -135,7 +135,7 @@ These limitations affect how you set up the system and start ROCgdb.
   - What to do instead
 * - Debug inside a Docker container
   - Needs setup
-  - Map `/dev/kfd` and the GPU's `/dev/dri/renderD<N>` into the container, add the user to the `render` group (Ubuntu) or `video` group (other distributions), and pass `--cap-add=SYS_PTRACE --security-opt seccomp=unconfined`. [Example command](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions).
+  - Map `/dev/kfd` and the GPU's `/dev/dri/renderD<N>` into the container, add the user to the `render` group (Ubuntu) or `video` group (other distributions), and pass `--cap-add=SYS_PTRACE --security-opt seccomp=unconfined`. {gdb-guide}`Example command <AMD-GPU.html#AMD-GPU-Restrictions>`.
 * - Debug two applications on the same GPU at the same time
   - Limited
   - On some GPUs, such as gfx908, only one debugged process can use a GPU. Run each session in its own container with a different set of GPUs.
@@ -167,7 +167,7 @@ These limitations affect how you stop, step, and watch values in a kernel.
   - Run `set breakpoint pending on`, then set the breakpoint by kernel name. A line breakpoint is normally pending until the launch, but it can stop in the wrong place if the same line also has code in a code object that's already loaded. To resolve a breakpoint in the executable's kernels before the first launch, start ROCgdb with `HIP_ENABLE_DEFERRED_LOADING=0`. That doesn't affect code objects that load later, such as through `hipModuleLoad`. See {ref}`Kernel breakpoint isn't hit <rocgdb-troubleshoot-breakpoint-not-hit>`.
 * - Continue quickly when thousands of waves hit the same breakpoint
   - Limited
-  - Use `break -lane 0` with `set scheduler-locking on`, which stops one lane and is cheaper than stopping every wave. `tbreak` also reduces the number of hits ROCgdb reports, not the number of waves that halt: many waves can still stop at the breakpoint address, and ROCgdb continues them when you resume. See [breakpoints on heterogeneous lanes](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Heterogeneous-Debugging.html#break-commands).
+  - Use `break -lane 0` with `set scheduler-locking on`, which stops one lane and is cheaper than stopping every wave. `tbreak` also reduces the number of hits ROCgdb reports, not the number of waves that halt: many waves can still stop at the breakpoint address, and ROCgdb continues them when you resume. See {gdb-guide}`breakpoints on heterogeneous lanes <Heterogeneous-Debugging.html#break-commands>`.
 * - Set more than four GPU watchpoints, or watch reads (`rwatch`, `awatch`)
   - Limited
   - Use at most four `watch` (write) watchpoints with a combined size of 32 bytes or less. Each watchpoint's size counts as rounded up to a multiple of 8 bytes. Beyond that, `continue` fails with `Could not insert hardware watchpoint`, and ROCgdb doesn't fall back to software watchpoints. A single watchpoint whose size alone is over 32 bytes is the exception: it falls back to a slow software watchpoint. `rwatch` and `awatch` are accepted, but `continue` then fails with the same error. To catch a read, put a conditional breakpoint on the line that reads the value. This only helps if you know which lines read it.
@@ -185,7 +185,7 @@ These limitations affect how you stop, step, and watch values in a kernel.
   - Put the breakpoint before or after the clause. You can step through a clause.
 * - Continue a wave without delivering its signal, such as `signal 0` after a `SIGSEGV`
   - Limited
-  - On some GPUs, the ROCm runtime can still put the queue into an error state. Suppressing `SIGSEGV` can also hide the same signal raised by DMA or the packet processor, so the runtime isn't told about it. See [AMD GPU signals](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Signals).
+  - On some GPUs, the ROCm runtime can still put the queue into an error state. Suppressing `SIGSEGV` can also hide the same signal raised by DMA or the packet processor, so the runtime isn't told about it. See {gdb-guide}`AMD GPU signals <AMD-GPU.html#AMD-GPU-Signals>`.
 * - Single-step or continue from an illegal instruction
   - Limited
   - What happens next in ROCgdb can differ from what happens on the GPU without the debugger.
@@ -245,7 +245,7 @@ These limitations affect attaching to a running process and getting core dumps.
   - Run the application under ROCgdb, or attach, and use `gcore` when it stops.
 * - Get a GPU core dump when the crash is in host code
   - Not supported
-  - Only the host core file is written. Open it in ROCgdb as a normal core file. See [AMD GPU core dumps](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-core-dumps).
+  - Only the host core file is written. Open it in ROCgdb as a normal core file. See {gdb-guide}`AMD GPU core dumps <AMD-GPU.html#AMD-GPU-core-dumps>`.
 ```
 
 ### Languages and tools
@@ -260,7 +260,7 @@ These limitations affect source languages and other tools.
   - What to do instead
 * - Debug Fortran or OpenCL kernels
   - Limited
-  - Breakpoints, stepping, registers, and memory work, but values aren't printed with language-aware formatting. Compile with Code Object V3 or later and DWARF 4. See [source languages](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-ROCm-Source-Languages).
+  - Breakpoints, stepping, registers, and memory work, but values aren't printed with language-aware formatting. Compile with Code Object V3 or later and DWARF 4. See {gdb-guide}`source languages <AMD-GPU.html#AMD-ROCm-Source-Languages>`.
 * - Use OpenMP language features while debugging C, C++, or Fortran
   - Not supported
   - OpenMP target regions can be debugged as ordinary GPU kernels. ROCgdb has no OpenMP-specific view, kernel names are compiler-generated (`__omp_offloading_…`), and OpenMP internals such as `.omp.iv` show up in `info locals`.
@@ -269,7 +269,7 @@ These limitations affect source languages and other tools.
   - Debug a build without `-fsanitize`, and run the sanitizer build outside ROCgdb.
 ```
 
-A few rarer restrictions, such as `DX10_CLAMP` and arithmetic exceptions, and code after `s_sendmsg sendmsg(MSG_DEALLOC_VGPRS)`, are listed in [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions).
+A few rarer restrictions, such as `DX10_CLAMP` and arithmetic exceptions, and code after `s_sendmsg sendmsg(MSG_DEALLOC_VGPRS)`, are listed in {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>`.
 
 (rocgdb-kl-supported)=
 
@@ -302,7 +302,7 @@ ROCgdb supports the following GPU architectures.
   - gfx9-generic, gfx9-4-generic, gfx10-1-generic, gfx10-3-generic, gfx11-generic, gfx11-7-generic, gfx12-generic, gfx12-5-generic
 ```
 
-Example products are from LLVM's [AMDGPU processors table](https://llvm.org/docs/AMDGPUUsage.html#processors), which lists more. On your system, `info agents` shows the product name in the **Device Name** column. ROCgdb reports `gfx1250` for both plain and strict-compiled code; `gfx1250-strict` is a compiler target name, not a name that appears in `info agents`. Some features don't work on every architecture. See {ref}`step 4 <rocgdb-kl-limitations>`, and the [architectures list in the ROCgdb user guide](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Architectures).
+Example products are from LLVM's [AMDGPU processors table](https://llvm.org/docs/AMDGPUUsage.html#processors), which lists more. On your system, `info agents` shows the product name in the **Device Name** column. ROCgdb reports `gfx1250` for both plain and strict-compiled code; `gfx1250-strict` is a compiler target name, not a name that appears in `info agents`. Some features don't work on every architecture. See {ref}`step 4 <rocgdb-kl-limitations>`, and the {gdb-guide}`architectures list in the ROCgdb user guide <AMD-GPU.html#AMD-GPU-Architectures>`.
 
 ### Source languages
 
@@ -321,7 +321,7 @@ ROCgdb supports the following source languages.
   - Breakpoints, stepping, registers, and memory work, but values aren't printed with language-aware formatting. The code must be built for Code Object V3 or later with DWARF 4 debug information.
 ```
 
-See [source languages](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-ROCm-Source-Languages) in the ROCgdb user guide.
+See {gdb-guide}`source languages <AMD-GPU.html#AMD-ROCm-Source-Languages>` in the ROCgdb user guide.
 
 ## Interpret what you see
 
@@ -337,7 +337,7 @@ Find what you see in the first column.
 * - `info agents` shows `U` for a GPU
   - ROCgdb can't debug that GPU.
   - Check its architecture, then the warnings ({ref}`steps 1 and 2 <rocgdb-kl-check-gpu>`).
-  - [info agents in the ROCgdb user guide](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Heterogeneous-Debugging.html)
+  - {gdb-guide}`info agents in the ROCgdb user guide <Heterogeneous-Debugging.html>`
 * - No `AMDGPU Wave` ever appears in `info threads`
   - No GPU is visible, or no kernel launched.
   - {ref}`Step 1 <rocgdb-kl-check-gpu>`, then {ref}`confirm the kernel launches <rocgdb-bp-check-launch>`.
@@ -345,11 +345,11 @@ Find what you see in the first column.
 * - A warning that mentions `amd-dbgapi` or `AMD GPU`
   - Driver, firmware, or runtime mismatch.
   - Use the table in {ref}`step 2 <rocgdb-kl-warnings>`.
-  - [Device driver and ROCm runtime](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Device-Driver-and-AMD-ROCm-Runtime)
+  - {gdb-guide}`Device driver and ROCm runtime <AMD-GPU.html#AMD-GPU-Device-Driver-and-AMD-ROCm-Runtime>`
 * - `ELF file ABI version (0) is not supported`
   - The GPU code is older than Code Object V3.
   - Rebuild ({ref}`step 3 <rocgdb-kl-build>`).
-  - [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions)
+  - {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>`
 * - A variable prints as `<optimized out>`
   - The build is optimized.
   - Rebuild with `-ggdb -O0`.
@@ -357,11 +357,11 @@ Find what you see in the first column.
 * - `continue` is slow after you add a watchpoint
   - The watchpoints went over the hardware limit, so ROCgdb fell back to software.
   - Delete watchpoints until four or fewer are left, with a combined size of 32 bytes or less.
-  - [Setting watchpoints](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Set-Watchpoints.html)
+  - {gdb-guide}`Setting watchpoints <Set-Watchpoints.html>`
 * - `Couldn't get registers: No such process.`
   - The application exited while ROCgdb was still handling a wave's breakpoint.
   - Nothing to fix. Run again if you need that stop.
-  - [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions)
+  - {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>`
 ```
 
 (rocgdb-kl-report)=
@@ -432,4 +432,4 @@ ROCgdb shows your GPU as active with no startup warnings, and you've either foun
 * {ref}`Debug your first HIP kernel <rocgdb-first-hip-kernel>`
 * {ref}`Kernel breakpoint isn't hit <rocgdb-troubleshoot-breakpoint-not-hit>`
 * [ROCm compatibility matrix](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
-* [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions) (full list in the ROCgdb user guide)
+* {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>` (full list in the ROCgdb user guide)

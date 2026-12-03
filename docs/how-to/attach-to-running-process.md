@@ -245,11 +245,11 @@ Find what you see in the first column.
 * - `AMDGPU Wave 1:1:?:1 (?,?,?)/?`
   - The wave started before ROCgdb attached, on a GPU such as gfx90a, and the application wasn't started with `HSA_ENABLE_DEBUG=1`.
   - Nothing else is affected. Next time, start the application with `HSA_ENABLE_DEBUG=1`.
-  - [Attaching restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Attaching-Restrictions)
+  - {gdb-guide}`Attaching restrictions <AMD-GPU.html#AMD-GPU-Attaching-Restrictions>`
 * - A wave ID with two coordinate groups, such as `AMDGPU Wave 1:2:1:3 (0,0,0)/(1,0,0)/0`
   - The kernel uses workgroup clusters. The first group is the cluster, the second is the workgroup's position within the cluster, and the last number is the wave's index within the workgroup. Lane IDs use the same form. In `info dispatches`, the Cluster column is in work-items, not workgroups: a cluster of two 64-work-item workgroups shows `[128,1,1]`.
   - Nothing to fix.
-  - [Target identifiers](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Heterogeneous-Entity-Target-Identifies-and-Convenience-Variables)
+  - {gdb-guide}`Target identifiers <AMD-GPU.html#AMD-GPU-Heterogeneous-Entity-Target-Identifies-and-Convenience-Variables>`
 * - No `AMDGPU Wave` entries
   - No kernel is running right now.
   - Break on the next launch ({ref}`step 5b <rocgdb-attach-next-launch>`).
@@ -261,11 +261,11 @@ Find what you see in the first column.
 * - Ctrl+C doesn't interrupt ROCgdb
   - Only a GPU wave was resumed with `scheduler-locking` on.
   - Kill the `rocgdb` process from another terminal. See {ref}`Known limitations <rocgdb-kl-limitations>`.
-  - [AMD GPU restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Restrictions)
+  - {gdb-guide}`AMD GPU restrictions <AMD-GPU.html#AMD-GPU-Restrictions>`
 * - No GPU core file after a crash
   - Core files are named by `core_pattern`. If the pattern contains `%p`, the GPU core is `core.<pid>.gpu`. With a piped pattern it's `gpucore.<pid>.gpu`. Without `%p` (for example `core`), it's `core.gpu`. The runtime writes it whether or not ROCgdb is attached, but not on gfx1100, gfx1101, or gfx1102.
   - Look in the process's working directory, or in the directory named by `core_pattern`. If the GPU is one where the runtime can't write a GPU core, use `gcore` ({ref}`step 6 <rocgdb-attach-detach>`).
-  - [AMD GPU core dumps](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-core-dumps)
+  - {gdb-guide}`AMD GPU core dumps <AMD-GPU.html#AMD-GPU-core-dumps>`
 ```
 
 ## Report a problem
@@ -293,5 +293,5 @@ You've attached to the application, inspected its running waves or stopped at it
 
 * {ref}`Commands by task: attach to a running process <rocgdb-commands-attach>`
 * {ref}`Debug your first HIP kernel <rocgdb-first-hip-kernel>`
-* [Debugging an already-running process](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/Attach.html) (ROCgdb user guide)
-* [Attaching restrictions](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-Attaching-Restrictions) (ROCgdb user guide)
+* {gdb-guide}`Debugging an already-running process <Attach.html>` (ROCgdb user guide)
+* {gdb-guide}`Attaching restrictions <AMD-GPU.html#AMD-GPU-Attaching-Restrictions>` (ROCgdb user guide)

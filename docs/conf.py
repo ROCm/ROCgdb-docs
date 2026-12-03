@@ -171,8 +171,16 @@ html_theme_options = {
 # clobber `extensions`. See docs/_ext/rocgdb_meta.py.
 sys.path.append(str(DOCS_DIR / "_ext"))
 extensions = list(extensions) + ["rocgdb_meta"]
+if "sphinx.ext.extlinks" not in extensions:
+    extensions.append("sphinx.ext.extlinks")
 # rocgdb_commit is set above from the build info; expose the version too.
 rocgdb_version = version_number
+
+# Link into the ROCgdb user guide with {gdb-guide}`text <AMD-GPU.html#anchor>`.
+# The base is the same absolute, per-build URL as the sidebar and the
+# substitutions above, so links stay inside the version being read, including
+# Read the Docs pull request previews, and work in PDF and epub output.
+extlinks = {"gdb-guide": (f"{_gdb_manual}/%s", "%s")}
 
 # Generate llms.txt and llms-full.txt (https://llmstxt.org/) for LLM-assisted
 # access to the documentation.

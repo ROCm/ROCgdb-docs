@@ -126,7 +126,7 @@ ROCgdb doesn't talk to the GPU directly. It works through the ROCm components in
   - `<optimized out>` values or missing source lines if the build doesn't have it.
 * - `roccoremerge`
   - Combines the GPU core file that the ROCm runtime writes, for example `gpucore.<pid>.gpu`, with the host core file, so ROCgdb can open them as one. The exact name follows `core_pattern`.
-  - After a GPU fault outside ROCgdb. See [AMD GPU core dumps](https://rocm.docs.amd.com/projects/ROCgdb/en/latest/ROCgdb/gdb/doc/gdb/AMD-GPU.html#AMD-GPU-core-dumps).
+  - After a GPU fault outside ROCgdb. See {gdb-guide}`AMD GPU core dumps <AMD-GPU.html#AMD-GPU-core-dumps>`.
 ```
 
 ## Related information
