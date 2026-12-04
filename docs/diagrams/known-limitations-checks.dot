@@ -1,0 +1,41 @@
+digraph G {
+@graph; @edge; @base;
+nodesep=0.25; ranksep=0.5;
+
+node [@dark];
+start [label="ROCgdb doesn't do\nwhat you expect"];
+
+node [@decision];
+c1 [label="1. Does info agents\nlist your GPU with\nstate A?"];
+n1 [label="Is your GPU listed\nwith state U?"];
+c2 [label="Is its architecture\nin the supported list?"];
+c3 [label="3. Is the GPU code built\nwith -ggdb -O0 and\nCode Object V3 or later?"];
+c4 [label="4. Does a row in the\nlimitations tables\nmatch?"];
+
+node [@action];
+f2 [label="2. Read the amd-dbgapi\nwarnings and fix the\ndriver, firmware, or\nruntime. Then\nrepeat step 1"];
+f3 [label="Rebuild with your\ncurrent ROCm compiler\nand -ggdb -O0. This\nalso fixes the ELF file\nABI version (0) error"];
+f0 [label="Run rocminfo outside\nROCgdb. Fix the ROCm\ninstall if it lists no gfx\nagent. Otherwise check\nROCR_VISIBLE_DEVICES,\nHIP_VISIBLE_DEVICES,\nand the container\ndevice mapping. Then\nrepeat step 1"];
+
+node [@done];
+yes [label="Use the workaround\nin that row"];
+rep [label="Report a problem"];
+unsup [label="No workaround\non that GPU"];
+
+start -> c1 [weight=10];
+c1 -> n1 [@no];
+// The rocminfo and step 2 boxes say "Then repeat step 1" instead of drawing
+// loop-back arrows, which crossed other edges in the narrow layout.
+n1 -> f0 [@no];
+n1 -> c2 [@yes];
+c2 -> f2 [@yes];
+c2 -> unsup [@no];
+c1 -> c3 [@yes, weight=10];
+c3 -> f3 [@no];
+f3 -> c3;
+c3 -> c4 [@yes, weight=10];
+c4 -> yes [@yes, weight=10];
+c4 -> rep [@no];
+
+{rank=same; yes; rep}
+}

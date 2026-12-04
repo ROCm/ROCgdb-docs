@@ -1,0 +1,192 @@
+/* Landing page eyebrow above the page title. */
+.rocgdb-eyebrow {
+  color: var(--pst-color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 0;
+  text-transform: uppercase;
+}
+
+/* Landing page hero: text on the left, illustration on the right. The
+   layout follows the width of the article, not the browser window. */
+.rocgdb-hero-wrap {
+  border-bottom: 1px solid var(--pst-color-border, #d0d7de);
+  container-type: inline-size;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Let the landing page use the full article width instead of the
+   theme's default reading column. */
+.bd-main .bd-content .bd-article-container:has(.rocgdb-hero-wrap) {
+  max-width: none;
+}
+
+.bd-main .bd-content .bd-article-container:has(.rocgdb-hero-wrap) article p {
+  max-width: 65rem;
+}
+
+.rocgdb-hero {
+  align-items: center;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Below this width the diagram stacks under the text, so its labels stay
+   readable instead of shrinking into a narrow column. */
+@container (min-width: 40rem) {
+  .rocgdb-hero {
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@container (min-width: 56rem) {
+  .rocgdb-hero {
+    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31rem);
+  }
+}
+
+.rocgdb-hero-text h1 {
+  font-size: clamp(1.75rem, 7cqi, 2.6rem);
+  line-height: 1.15;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.rocgdb-hero-lead {
+  color: var(--pst-color-text-base);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+.rocgdb-hero-subtitle {
+  color: var(--pst-color-text-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.rocgdb-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.rocgdb-hero-actions p {
+  margin: 0;
+}
+
+.rocgdb-hero-actions .sd-btn {
+  font-size: 0.9rem;
+  padding: 0.4rem 1rem;
+  white-space: nowrap;
+}
+
+.rocgdb-hero-art svg {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Keyboard focus ring for the clickable diagram layers. */
+.rocgdb-hero-art svg a:focus-visible {
+  outline: 2px solid var(--pst-color-accent, #0051c6);
+  outline-offset: 2px;
+}
+
+.rocgdb-hero-art p {
+  color: var(--pst-color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0.5rem 0 0;
+}
+
+/* Compact numbered "Where to start" tiles. */
+.rocgdb-tiles.sd-container-fluid {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.rocgdb-tile.sd-card {
+  border-top: 0.2rem solid var(--pst-color-primary);
+  box-shadow: none;
+}
+
+.rocgdb-tile .sd-card-body {
+  padding: 0.9rem 1rem;
+}
+
+.rocgdb-tile .sd-card-body p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.rocgdb-card-number {
+  color: var(--pst-color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.rocgdb-card-number p {
+  margin-bottom: 0.1rem !important;
+}
+
+/* Trailing arrow on "go to" links. The arrow is decorative, so it has empty
+   alternative text and screen readers skip it. */
+.rocgdb-tile a.reference::after,
+.rocgdb-reference-links a::after {
+  content: "\00a0\2192";
+  content: "\00a0\2192" / "";
+}
+
+/* Reference banner and closing link. */
+.rocgdb-reference {
+  background-color: var(--pst-color-surface, #f6f8fa);
+  border-left: 0.25rem solid var(--pst-color-border, #8c959f);
+  margin-bottom: 1rem;
+  padding: 0.9rem 1.2rem;
+}
+
+.rocgdb-reference > p {
+  margin-bottom: 0.5rem;
+}
+
+.rocgdb-reference-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.rocgdb-reference-links + .rocgdb-reference-links {
+  margin-top: 0.35rem;
+}
+
+.rocgdb-reference-links p {
+  margin: 0;
+}
+
+/* Contribution and license note at the bottom of the landing page. */
+.rocgdb-footer-note {
+  border-top: 1px solid var(--pst-color-border, #d0d7de);
+  color: var(--pst-color-text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+
+.rocgdb-footer-note p {
+  margin-bottom: 0.4rem;
+}
+
+/* Dark mode: the diagrams are <img> SVGs with fixed light colors, so invert
+   them and rotate the hue back to keep the blues blue. */
+html[data-theme="dark"] .bd-content img[src*="/rocgdb-"][src$=".svg"]:not(.only-dark, .dark-light) {
+  background-color: transparent;
+  filter: invert(0.9) hue-rotate(180deg);
+}
