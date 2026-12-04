@@ -592,5 +592,5 @@ Can't find a command?
 
 * For the AMD GPU commands and the debugging model, see `Debugging on AMD GPU <../ROCgdb/gdb/doc/gdb/AMD-GPU.html>`_ in the ROCgdb user guide.
 * For every GDB command, see the `full user guide <../ROCgdb/gdb/doc/gdb/index.html>`_.
-* The user guide is also installed with ROCm as an Info file at ``/opt/rocm/core-10.2/share/info/rocgdb/gdb.info`` (read it with ``info -f <path>``), along with the ROCgdb man pages.
+* The user guide is also installed with ROCm as an Info file at ``/opt/rocm/share/info/rocgdb/gdb.info`` (read it with ``info -f <path>``), along with the ROCgdb man pages.
 * If a command or sample on this page is wrong or missing, `open an issue <https://github.com/ROCm/ROCgdb/issues>`_.

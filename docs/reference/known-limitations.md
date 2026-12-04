@@ -84,7 +84,9 @@ When ROCgdb can't debug a GPU, it prints a warning and keeps running, so you mig
   - The application loaded a ROCm runtime whose version is outside the range this ROCgdb supports. This usually means it loaded a different ROCm installation from ROCgdb's, for example a runtime bundled with the application, as some Python wheels do.
   - Run `ldd ./saxpy | grep hsa-runtime` to see which ROCm runtime the application loads. Run the application against the same ROCm installation that ROCgdb came from. If the application needs a newer runtime than this ROCgdb supports, update ROCgdb.
 * - `At least one agent is busy (debugging may be enabled by another process)`
-  - Another process on this GPU is already being debugged. Some GPUs, such as gfx908, allow only one debugged process per GPU.
+
+    `amd-dbgapi: unable to enable GPU debugging due to a restriction error`
+  - Another program that uses this GPU is already being debugged, in this session or another. On some GPUs, such as gfx908 and gfx1030, only one debugged program can use a GPU. ROCgdb runs this program without GPU debugging.
   - End the other debugging session, or give each session its own GPUs (see the container row in {ref}`step 4 <rocgdb-kl-limitations>`).
 ```
 
@@ -138,10 +140,10 @@ These limitations affect how you set up the system and start ROCgdb.
   - Map `/dev/kfd` and the GPU's `/dev/dri/renderD<N>` into the container, add the user to the `render` group (Ubuntu) or `video` group (other distributions), and pass `--cap-add=SYS_PTRACE --security-opt seccomp=unconfined`. {gdb-guide}`Example command <AMD-GPU.html#AMD-GPU-Restrictions>`.
 * - Debug two applications on the same GPU at the same time
   - Limited
-  - On some GPUs, such as gfx908, only one debugged process can use a GPU. Run each session in its own container with a different set of GPUs.
+  - On some GPUs, such as gfx908 and gfx1030, only one debugged program can use a GPU. A second debugged program, in another session or the same one, prints the {ref}`At least one agent is busy <rocgdb-kl-warnings>` warning and runs without GPU debugging. Give each debugged program its own GPUs, for example by running each ROCgdb session in its own container with a different set of GPUs. On other GPUs, one ROCgdb session can debug several GPU programs.
 * - Debug several programs that use the GPU in one ROCgdb session
   - Limited
-  - Works on gfx90a, gfx942, gfx1100, and gfx1201. Not supported on gfx900, gfx906, gfx908, and gfx10 GPUs, which allow only one debugged process per GPU (see the previous row). Other GPUs are untested.
+  - Works on GPUs that support debugging more than one process. Tested on gfx90a, gfx942, gfx1100, gfx1200, and gfx1201. On those GPUs, halting the waves of one program didn't stop another program. Not supported on gfx900, gfx906, gfx908, gfx1010 to gfx1012, and gfx1030 to gfx1032, where only one debugged program can use a GPU (see the previous row). Other GPUs are untested.
 * - Debug remotely with `gdbserver`
   - Not supported
   - Run ROCgdb on the machine that has the GPU, for example in an SSH session.
