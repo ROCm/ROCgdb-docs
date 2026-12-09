@@ -14,9 +14,10 @@ OUT = HERE.parent / "_static"
 # Hand-authored, not generated: rocgdb-architecture.svg and rocgdb-wave-id.svg
 # have no .dot source, and this script doesn't touch them. They carry their own
 # role, title, and desc, so they need no ALT entry. Graphviz can't match them:
-# the architecture diagram uses isometric blocks with two-tone faces, rotated
-# HOST/DEVICE labels, and dashed arrows fanning out from one spine. The wave-id
-# diagram is a table of labeled boxes, not a graph. Edit the SVGs directly.
+# the architecture diagram is inlined in the landing page with clickable,
+# theme-aware layers, rotated HOST/DEVICE labels, and dashed arrows fanning out
+# from one spine. The wave-id diagram is a table of labeled boxes, not a graph.
+# Edit the SVGs directly.
 
 ALT = {
     "known-limitations-checks": (
@@ -42,7 +43,7 @@ ALT = {
 }
 
 # House style, shared by every diagram. The .dot files use these tokens so they
-# hold only content and layout. Colors match the hand-drawn diagrams.
+# hold only content and layout. Colors match the wave-id diagram.
 FONT = "Helvetica,Arial,sans-serif"
 STYLE = {
     "@graph": f'graph [fontname="{FONT}", bgcolor="white", pad=0.15, nodesep=0.5, ranksep=0.4]',
