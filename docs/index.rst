@@ -25,10 +25,12 @@ The code is open source and hosted at: https://github.com/ROCm/ROCgdb
 
 .. only:: html
 
-   .. raw:: html
-      :file: _static/rocgdb-architecture.svg
+   .. container:: rocgdb-arch-figure
 
-   ROCgdb reads state at every level, from a host source line down to a single lane on the GPU. Select a layer to open a related page.
+      .. raw:: html
+         :file: _static/rocgdb-architecture.svg
+
+      ROCgdb reads state at every level, from a host source line down to a single lane on the GPU. Select a layer to open a related page.
 
 .. grid:: 2
   :gutter: 3
