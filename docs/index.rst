@@ -34,8 +34,8 @@ The code is open source and hosted at: https://github.com/ROCm/ROCgdb
   .. grid-item-card:: Quick reference
 
     * :ref:`Debug your first HIP kernel <rocgdb-first-hip-kernel>`
-    * :ref:`GPU execution state <rocgdb-gpu-execution-state>`
-    * :ref:`Commands for key operations <rocgdb-essential-commands>`
+    * :ref:`GPU execution state in ROCgdb <rocgdb-gpu-execution-state>`
+    * :ref:`Commands by task <rocgdb-essential-commands>`
 
   .. grid-item-card:: How to
 

@@ -141,7 +141,7 @@ _docs_base_abs = (
 )
 _gdb_manual = f"{_docs_base_abs}/ROCgdb/gdb/doc/gdb"
 rst_prolog = f"""
-.. |gdb-user-guide| replace:: `User guide <{_gdb_manual}/index.html>`__
+.. |gdb-user-guide| replace:: `Full user guide <{_gdb_manual}/index.html>`__
 .. |gdb-amd-gpu| replace:: `Debugging on AMD GPU <{_gdb_manual}/AMD-GPU.html>`__
 .. |gdb-heterogeneous| replace:: `Debugging heterogeneous programs <{_gdb_manual}/Heterogeneous-Debugging.html>`__
 """
