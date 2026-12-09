@@ -23,7 +23,7 @@ If you haven't stopped in a kernel before, start with {ref}`Debug your first HIP
 
 ## Prerequisites
 
-* ROCgdb is installed and on your `PATH`. See {ref}`Install ROCm Debugger (ROCgdb) <rocgdb-installation>`.
+* ROCgdb is installed and on your `PATH`. See {ref}`Install ROCgdb <rocgdb-installation>`.
 * The application runs correctly without the debugger.
 
 ## How the checks fit together
@@ -57,7 +57,7 @@ Other GPUs show the same columns, for example `gfx1100` and `AMD Radeon Pro W790
 :::{admonition} If this fails
 
 * **The GPU shows `U`.** ROCgdb can't debug it. Check that its **Architecture** value is listed in the {doc}`ROCm compatibility matrix <rocm:compatibility/compatibility-matrix>`. A new GPU, for example gfx1250, might not be in the matrix yet, so also check the {gdb-guide}`architectures list <AMD-GPU.html#AMD-GPU-Architectures>` in the ROCgdb user guide. If it's in neither list, there's no workaround on that GPU. If it's in either list, the driver or firmware is the problem: go to {ref}`step 2 <rocgdb-kl-warnings>`.
-* **No GPUs are listed, or the program exits before the breakpoint.** The application can't see a GPU. Run `rocminfo` outside ROCgdb. If it lists no `gfx` agent, fix the ROCm installation first. See {ref}`Install ROCm Debugger (ROCgdb) <rocgdb-installation>`. If `rocminfo` lists the GPU, check that `ROCR_VISIBLE_DEVICES` and `HIP_VISIBLE_DEVICES` aren't set to hide it. In a container, check the device mapping in the limitations table in {ref}`step 4 <rocgdb-kl-limitations>`.
+* **No GPUs are listed, or the program exits before the breakpoint.** The application can't see a GPU. Run `rocminfo` outside ROCgdb. If it lists no `gfx` agent, fix the ROCm installation first. See {ref}`Install ROCgdb <rocgdb-installation>`. If `rocminfo` lists the GPU, check that `ROCR_VISIBLE_DEVICES` and `HIP_VISIBLE_DEVICES` aren't set to hide it. In a container, check the device mapping in the limitations table in {ref}`step 4 <rocgdb-kl-limitations>`.
 :::
 
 (rocgdb-kl-warnings)=

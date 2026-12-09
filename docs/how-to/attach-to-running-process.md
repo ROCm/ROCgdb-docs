@@ -23,7 +23,7 @@ If you can start the application yourself, use {ref}`Debug your first HIP kernel
 
 ## Prerequisites
 
-* ROCgdb is installed. See {ref}`Install ROCm Debugger (ROCgdb) <rocgdb-installation>`.
+* ROCgdb is installed. See {ref}`Install ROCgdb <rocgdb-installation>`.
 * You're logged in with the account that runs the application.
 * The application is built with `-ggdb`, so ROCgdb can show source lines.
 

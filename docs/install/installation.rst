@@ -4,9 +4,9 @@
 
 .. _rocgdb-installation:
 
-******************************
-Install ROCm Debugger (ROCgdb)
-******************************
+**************
+Install ROCgdb
+**************
 
 For advanced workflows, source builds, or custom configurations, see
 `Build the AMD ROCm Debugger <https://github.com/ROCm/ROCgdb/blob/amd-staging/README-ROCM.md#build-the-amd-rocm-debugger>`__.
