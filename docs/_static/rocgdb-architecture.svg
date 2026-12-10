@@ -2,52 +2,47 @@
   <title id="rocgdb-arch-title">ROCgdb architecture</title>
   <desc id="rocgdb-arch-desc">Diagram of the ROCgdb stack. Your HIP application, the HIP and ROCm runtimes, the amdgpu driver, and the AMD GPU are stacked from top to bottom. Dashed arrows show ROCgdb reading state from each of the four layers. Each layer and the ROCgdb box link to a related page.</desc>
   <style>
-    /* Flat, neutral grey palette. Hover and focus darken the outline only. */
+    /* One accent (the theme primary) on a neutral palette. */
     .rocgdb-arch {
-      --ra-accent: #1f2328;
-      --ra-ink: #1f2328; --ra-muted: #57606a; --ra-edge: #868e96;
-      --ra-layer: #f0f1f3; --ra-layer-hover: #e3e5e8;
-      --ra-app: #fafafa; --ra-app-edge: #868e96;
-      --ra-gpu: #4b5563; --ra-gpu-edge: #374151; --ra-gpu-ink: #ffffff; --ra-gpu-muted: #d1d5db;
-      --ra-line: #57606a;
+      --ra-accent: var(--pst-color-primary, #0051c6);
+      --ra-ink: #1f2328; --ra-muted: #57606a; --ra-edge: #6e7781;
+      --ra-layer: #f6f8fa; --ra-layer-hover: #eaf2ff;
+      --ra-app: #eaf2ff; --ra-app-edge: #9ebcf0;
+      --ra-gpu: #e1e5ea;
       font-family: var(--pst-font-family-base, "Helvetica Neue", Helvetica, Arial, sans-serif);
     }
     html[data-theme="dark"] .rocgdb-arch {
-      --ra-accent: #e6edf3;
-      --ra-ink: #e6edf3; --ra-muted: #9da7b3; --ra-edge: #6e7681;
-      --ra-layer: #22272e; --ra-layer-hover: #2d333b;
-      --ra-app: #2d333b; --ra-app-edge: #6e7681;
-      --ra-gpu: #0b0e12; --ra-gpu-edge: #545d68; --ra-gpu-ink: #e6edf3; --ra-gpu-muted: #9da7b3;
-      --ra-line: #9da7b3;
+      --ra-accent: var(--pst-color-primary, #2899ff);
+      --ra-ink: #e6edf3; --ra-muted: #9da7b3; --ra-edge: #7d8590;
+      --ra-layer: #1c2128; --ra-layer-hover: #0f2647;
+      --ra-app: #0f2647; --ra-app-edge: #2f6fbf;
+      --ra-gpu: #2d333b;
     }
     .rocgdb-arch .ra-layer { fill: var(--ra-layer); stroke: var(--ra-edge); stroke-width: 1; transition: stroke 0.15s, fill 0.15s; }
-    .rocgdb-arch .ra-app { fill: var(--ra-app); stroke: var(--ra-app-edge); stroke-width: 1; transition: stroke 0.15s, fill 0.15s; }
-    .rocgdb-arch .ra-gpu { fill: var(--ra-gpu); stroke: var(--ra-gpu-edge); stroke-width: 1; transition: stroke 0.15s; }
-    .rocgdb-arch .ra-box { fill: var(--ra-app); stroke: var(--ra-line); stroke-width: 1.2; transition: fill 0.15s; }
+    .rocgdb-arch .ra-app { fill: var(--ra-app); stroke: var(--ra-app-edge); stroke-width: 1; transition: stroke 0.15s; }
+    .rocgdb-arch .ra-gpu { fill: var(--ra-gpu); stroke: var(--ra-edge); stroke-width: 1; transition: stroke 0.15s, fill 0.15s; }
+    .rocgdb-arch .ra-box { fill: var(--ra-layer); stroke: var(--ra-accent); stroke-width: 1.5; transition: fill 0.15s; }
     .rocgdb-arch .ra-title { fill: var(--ra-ink); font-size: 12.5px; font-weight: 700; }
-    .rocgdb-arch .ra-app-title { fill: var(--ra-ink); font-size: 12.5px; font-weight: 700; }
-    .rocgdb-arch .ra-gpu-title { fill: var(--ra-gpu-ink); font-size: 12.5px; font-weight: 700; }
+    .rocgdb-arch .ra-app-title { fill: var(--ra-accent); font-size: 12.5px; font-weight: 700; }
     .rocgdb-arch .ra-box-title { fill: var(--ra-ink); font-size: 13px; font-weight: 700; }
     .rocgdb-arch .ra-sub { fill: var(--ra-muted); font-size: 11px; }
-    .rocgdb-arch .ra-gpu-sub { fill: var(--ra-gpu-muted); font-size: 11px; }
     .rocgdb-arch .ra-rail { fill: none; stroke: var(--ra-edge); stroke-width: 1; }
     .rocgdb-arch .ra-rail-text { fill: var(--ra-edge); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
-    .rocgdb-arch .ra-arrow { fill: var(--ra-line); }
-    .rocgdb-arch .ra-dash { fill: none; stroke: var(--ra-line); stroke-width: 1; stroke-dasharray: 4 3; }
-    .rocgdb-arch .ra-stub { fill: none; stroke: var(--ra-line); stroke-width: 1; }
+    .rocgdb-arch .ra-arrow { fill: var(--ra-accent); }
+    .rocgdb-arch .ra-dash { fill: none; stroke: var(--ra-accent); stroke-width: 1; stroke-dasharray: 4 3; }
+    .rocgdb-arch .ra-stub { fill: none; stroke: var(--ra-accent); stroke-width: 1; }
     /* Chevron link marker: every part links to a page on this site. */
     .rocgdb-arch .ra-go { fill: none; stroke: var(--ra-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .rocgdb-arch .ra-gpu-go { fill: none; stroke: var(--ra-gpu-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .rocgdb-arch a { cursor: pointer; }
     .rocgdb-arch a, .rocgdb-arch a:hover { text-decoration: none; }
     .rocgdb-arch a:hover .ra-layer,
     .rocgdb-arch a:focus-visible .ra-layer,
-    .rocgdb-arch a:hover .ra-app,
-    .rocgdb-arch a:focus-visible .ra-app { stroke: var(--ra-accent); stroke-width: 1.5; fill: var(--ra-layer-hover); }
     .rocgdb-arch a:hover .ra-gpu,
-    .rocgdb-arch a:focus-visible .ra-gpu { stroke: var(--ra-accent); stroke-width: 1.5; }
+    .rocgdb-arch a:focus-visible .ra-gpu { stroke: var(--ra-accent); stroke-width: 1.5; fill: var(--ra-layer-hover); }
+    .rocgdb-arch a:hover .ra-app,
+    .rocgdb-arch a:focus-visible .ra-app { stroke: var(--ra-accent); stroke-width: 1.5; }
     .rocgdb-arch a:hover .ra-box,
-    .rocgdb-arch a:focus-visible .ra-box { fill: var(--ra-layer-hover); stroke: var(--ra-accent); }
+    .rocgdb-arch a:focus-visible .ra-box { fill: var(--ra-layer-hover); }
     .rocgdb-arch a:hover .ra-go,
     .rocgdb-arch a:focus-visible .ra-go { stroke: var(--ra-accent); }
     .rocgdb-arch a:focus { outline: none; }
@@ -68,7 +63,7 @@
 
   <!-- HIP application -->
   <a href="start-here/debug-first-hip-kernel.html" aria-label="Your HIP application: Debug your first HIP kernel">
-    <rect class="ra-app" x="44" y="16" width="240" height="46" rx="4"/>
+    <rect class="ra-app" x="44" y="16" width="240" height="46" rx="8"/>
     <text class="ra-app-title" x="58" y="35">Your HIP application</text>
     <text class="ra-sub" x="58" y="51">host code · GPU kernels</text>
     <path class="ra-go" aria-hidden="true" d="M268 34 L273 39 L268 44"/>
@@ -76,25 +71,25 @@
 
   <!-- HIP and ROCm runtimes -->
   <a href="concepts/gpu-execution-state.html#how-rocgdb-fits-together" aria-label="HIP and ROCm runtimes: How ROCgdb fits together">
-    <rect class="ra-layer" x="44" y="72" width="240" height="32" rx="4"/>
+    <rect class="ra-layer" x="44" y="72" width="240" height="32" rx="8"/>
     <text class="ra-title" x="58" y="92.5">HIP and ROCm runtimes</text>
     <path class="ra-go" aria-hidden="true" d="M268 83 L273 88 L268 93"/>
   </a>
 
   <!-- amdgpu driver -->
   <a href="reference/known-limitations.html#rocgdb-kl-check-gpu" aria-label="amdgpu driver: Check that ROCgdb can see your GPU">
-    <rect class="ra-layer" x="44" y="114" width="240" height="32" rx="4"/>
+    <rect class="ra-layer" x="44" y="114" width="240" height="32" rx="8"/>
     <text class="ra-title" x="58" y="134.5">amdgpu driver</text>
     <path class="ra-go" aria-hidden="true" d="M268 125 L273 130 L268 135"/>
   </a>
 
   <!-- AMD GPU -->
   <a href="install/installation.html#rocgdb-system-requirements" aria-label="AMD GPU: System requirements">
-    <rect class="ra-gpu" x="44" y="158" width="240" height="68" rx="4"/>
-    <text class="ra-gpu-title" x="58" y="179">AMD GPU</text>
-    <text class="ra-gpu-sub" x="58" y="197">agents · queues · dispatches</text>
-    <text class="ra-gpu-sub" x="58" y="213">waves · lanes</text>
-    <path class="ra-gpu-go" aria-hidden="true" d="M268 187 L273 192 L268 197"/>
+    <rect class="ra-gpu" x="44" y="158" width="240" height="68" rx="8"/>
+    <text class="ra-title" x="58" y="179">AMD GPU</text>
+    <text class="ra-sub" x="58" y="197">agents · queues · dispatches</text>
+    <text class="ra-sub" x="58" y="213">waves · lanes</text>
+    <path class="ra-go" aria-hidden="true" d="M268 187 L273 192 L268 197"/>
   </a>
 
   <!-- ROCgdb -->
@@ -107,7 +102,7 @@
     <path class="ra-stub" d="M338 116 H352"/>
   </g>
   <a href="quick-reference/essential-commands.html" aria-label="ROCgdb debugger: Commands by task">
-    <rect class="ra-box" x="352" y="91" width="96" height="50" rx="4"/>
+    <rect class="ra-box" x="352" y="91" width="96" height="50" rx="8"/>
     <text class="ra-box-title" x="396" y="113" text-anchor="middle">ROCgdb</text>
     <text class="ra-sub" x="396" y="129" text-anchor="middle">debugger</text>
     <path class="ra-go" aria-hidden="true" d="M432 111 L437 116 L432 121"/>
