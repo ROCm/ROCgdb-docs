@@ -50,7 +50,7 @@ Troubleshoot a problem
 :file: _static/rocgdb-architecture.svg
 ```
 
-ROCgdb reads state at every level, from a host source line down to a single lane on the GPU. Select a layer to open a related page.
+ROCgdb reads state at every level, from a host source line down to a single lane on the GPU. Select a layer or ROCgdb to open a related page.
 :::
 
 </div>
