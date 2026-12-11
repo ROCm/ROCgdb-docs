@@ -141,7 +141,7 @@ _docs_base_abs = (
 )
 _gdb_manual = f"{_docs_base_abs}/ROCgdb/gdb/doc/gdb"
 rst_prolog = f"""
-.. |gdb-user-guide| replace:: `User guide <{_gdb_manual}/index.html>`__
+.. |gdb-user-guide| replace:: `Full user guide <{_gdb_manual}/index.html>`__
 .. |gdb-amd-gpu| replace:: `Debugging on AMD GPU <{_gdb_manual}/AMD-GPU.html>`__
 .. |gdb-heterogeneous| replace:: `Debugging heterogeneous programs <{_gdb_manual}/Heterogeneous-Debugging.html>`__
 """
@@ -150,11 +150,13 @@ docs_core = ROCmDocs(left_nav_title)
 docs_core.setup()
 
 html_static_path = ['_static']
+html_css_files = ['rocgdb.css']
 
 external_projects_current_project = "rocgdb"
 
 for sphinx_var in ROCmDocs.SPHINX_VARS:
     globals()[sphinx_var] = getattr(docs_core, sphinx_var)
+
 
 html_theme_options = {
     "flavor": "rocm",
@@ -162,6 +164,10 @@ html_theme_options = {
     "use_repository_button": True,
     "use_issues_button": True,
     "use_download_button": True,
+    # Expand the second level of the left nav on page load, so the Troubleshoot
+    # child pages are visible without opening the chevron. Only Troubleshoot has
+    # children today; any section that gains child pages will also open by default.
+    "show_nav_level": 2,
 }
 
 # Embed the ROCgdb commit + version in each Sphinx page's <head> (visible in
@@ -169,5 +175,17 @@ html_theme_options = {
 # clobber `extensions`. See docs/_ext/rocgdb_meta.py.
 sys.path.append(str(DOCS_DIR / "_ext"))
 extensions = list(extensions) + ["rocgdb_meta"]
+if "sphinx.ext.extlinks" not in extensions:
+    extensions.append("sphinx.ext.extlinks")
 # rocgdb_commit is set above from the build info; expose the version too.
 rocgdb_version = version_number
+
+# Link into the ROCgdb user guide with {gdb-guide}`text <AMD-GPU.html#anchor>`.
+# The base is the same absolute, per-build URL as the sidebar and the
+# substitutions above, so links stay inside the version being read, including
+# Read the Docs pull request previews, and work in PDF and epub output.
+extlinks = {"gdb-guide": (f"{_gdb_manual}/%s", "%s")}
+
+# Generate llms.txt and llms-full.txt (https://llmstxt.org/) for LLM-assisted
+# access to the documentation.
+rocm_docs_generate_llms = True

@@ -23,6 +23,15 @@ ROCgdb provides the following features:
 
 The code is open source and hosted at: https://github.com/ROCm/ROCgdb
 
+.. only:: html
+
+   .. container:: rocgdb-arch-figure
+
+      .. raw:: html
+         :file: _static/rocgdb-architecture.svg
+
+      ROCgdb reads state at every level, from a host source line down to a single lane on the GPU. Select a layer or ROCgdb to open a related page.
+
 .. grid:: 2
   :gutter: 3
 
@@ -33,19 +42,28 @@ The code is open source and hosted at: https://github.com/ROCm/ROCgdb
 
   .. grid-item-card:: Quick reference
 
-    * :ref:`Quick start <rocgdb-quick-start>`
-    * :ref:`Commands for key operations <rocgdb-essential-commands>`
+    * :ref:`Debug your first HIP kernel <rocgdb-first-hip-kernel>`
+    * :ref:`GPU execution state in ROCgdb <rocgdb-gpu-execution-state>`
+    * :ref:`Commands by task <rocgdb-essential-commands>`
 
   .. grid-item-card:: How to
 
     * |gdb-user-guide|
+    * :ref:`Attach to a running process <rocgdb-attach>`
     * :ref:`setting-third-party`
     * :ref:`debugging-python`
 
   .. grid-item-card:: Reference
 
+    * :ref:`Known limitations <rocgdb-known-limitations>`
     * |gdb-amd-gpu|
     * |gdb-heterogeneous|
+
+  .. grid-item-card:: Troubleshoot
+
+    * :ref:`Troubleshoot ROCgdb problems <rocgdb-troubleshoot>`
+    * :ref:`Kernel breakpoint isn't hit <rocgdb-troubleshoot-breakpoint-not-hit>`
+    * :ref:`Wrong results or unexpected values <rocgdb-troubleshoot-wrong-results>`
 
 To contribute to the documentation, refer to
 `Contributing to ROCm  <https://rocm.docs.amd.com/en/latest/contribute/contributing.html>`_.
