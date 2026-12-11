@@ -1,0 +1,33 @@
+/* Landing page architecture diagram: capped at the width it was designed
+   for and centered, with its caption below. */
+.rocgdb-arch-figure {
+  margin: 1.5rem auto 2rem;
+  max-width: 31rem;
+}
+
+.rocgdb-arch-figure svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+/* Keyboard focus ring for the clickable diagram layers. */
+.rocgdb-arch-figure svg a:focus-visible {
+  outline: 2px solid var(--pst-color-accent, #0051c6);
+  outline-offset: 2px;
+}
+
+.rocgdb-arch-figure p {
+  color: var(--pst-color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
+
+/* Dark mode: the diagrams are <img> SVGs with fixed light colors, so invert
+   them and rotate the hue back to keep the blues blue. */
+html[data-theme="dark"] .bd-content img[src*="/rocgdb-"][src$=".svg"]:not(.only-dark, .dark-light) {
+  background-color: transparent;
+  filter: invert(0.9) hue-rotate(180deg);
+}
