@@ -1,5 +1,5 @@
 .. meta::
-   :description: Source-level debugger for Linux based on the GNU Debugger
+   :description: Debug Python (PyTorch) code that offloads HIP kernels to AMD GPUs in VS Code, with breakpoints at the Python, C++, and HIP kernel layers.
    :keywords: Debugging Python, AMD ROCm Debugger python debug, Pytorch debug, kernel code debug
 
 .. _debugging-python:
