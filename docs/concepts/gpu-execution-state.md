@@ -31,6 +31,12 @@ Work-item
 Workgroup
   A set of work-items that run together on one part of the GPU and can share fast local memory.
 
+Dispatch
+  One kernel launch, including grid and workgroup size.
+
+Queue
+  An HSA queue that receives kernel dispatches.
+
 Wave
   A set of work-items from one workgroup that the hardware runs together. The work-items in a wave share one instruction stream, which is called running in *lockstep*. When the work-items take different branches, the hardware masks off the lanes that don't take the current branch, so only the active lanes run each instruction. Also called a *wavefront*.
 
@@ -74,7 +80,14 @@ The following table maps each GPU concept to the ROCgdb command that shows it.
   - `x <space>#<address>`
 ```
 
-The `x` command takes an optional format after a slash, so `x/4xw global#<address>` prints four words of global memory in hexadecimal. Without a format, `x global#<address>` prints one word in hexadecimal. If you leave out `<space>#`, ROCgdb uses the default address space of the AMD GPU architecture, which is `global`. The `local` space is the memory shared by a workgroup. The `private_lane` space is the private memory of one lane. The `private_wave` space is the unswizzled backing memory for the `private_lane` space of a wave. The `generic` space can reach the `global`, `local`, and `private_lane` spaces. For more examples, see {ref}`rocgdb-essential-commands`.
+The `x` command takes an optional format after a slash, so `x/4xw global#<address>` prints four words of global memory in hexadecimal. Without a format, `x global#<address>` prints one word in hexadecimal. If you leave out `<space>#`, ROCgdb uses the default address space of the AMD GPU architecture, which is `global`. The other address spaces are:
+
+* The `local` space is the memory shared by a workgroup.
+* The `private_lane` space is the private memory of one lane.
+* The `private_wave` space is the unswizzled backing memory for the `private_lane` space of a wave.
+* The `generic` space can reach the `global`, `local`, and `private_lane` spaces.
+
+For more examples, see {ref}`rocgdb-essential-commands`.
 
 (rocgdb-waves-are-threads)=
 
@@ -96,7 +109,7 @@ A lane ID extends the wave ID. In `AMDGPU Lane 1:1:1:1/0 (0,0,0)[0,0,0]`, `1:1:1
 
 ## How ROCgdb fits together
 
-ROCgdb doesn't talk to the GPU directly. It works through the ROCm components in the following diagram, and each one has to be a version that ROCgdb supports.
+ROCgdb doesn't talk to the GPU directly. It works through the ROCm components in the following diagram, and each one has to be a version that ROCgdb supports. See {ref}`system requirements <rocgdb-system-requirements>`.
 
 <a href="../_static/rocgdb-components.svg" target="_blank" rel="noopener" title="Open the diagram in a new tab"><img src="../_static/rocgdb-components.svg" style="max-width: 100%; height: auto;" alt="Block diagram of how ROCgdb connects to your application, ROCdbgapi, the ROCm runtime, the amdgpu driver, and the AMD GPU. The component table below describes each part."></a>
 
