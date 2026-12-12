@@ -442,6 +442,8 @@ To stop at a function, a source line, or an address, use ``break``:
     (gdb) break func_foo
     (gdb) break *0x0000ffffdeadbeef
 
+``0x0000ffffdeadbeef`` is a placeholder. Replace it with a real address.
+
 A breakpoint in a GPU kernel stays pending until the GPU code loads, so run ``set breakpoint pending on`` before you set it. See step 2 of :ref:`Kernel breakpoint isn't hit <rocgdb-bp-check-exists>`.
 
 To set a temporary breakpoint, use ``tbreak``:
@@ -451,6 +453,8 @@ To set a temporary breakpoint, use ``tbreak``:
     (gdb) tbreak <file>:<line-number>
     (gdb) tbreak func_foo
     (gdb) tbreak +24
+
+``+24`` is a line offset: 24 lines after the line where execution stopped in the selected frame.
 
 Set conditional breakpoints
 ---------------------------
@@ -571,7 +575,7 @@ Use these commands to move through the program one step at a time or to resume i
      - Runs until a line after the current one, so you don't step through a loop more than once.
    * - Continue until an address
      - ``until *<address>``
-     - For example, ``until *0x0000ffffdeadbeef``.
+     - For example, ``until *0x0000ffffdeadbeef``, where ``0x0000ffffdeadbeef`` is a placeholder to replace with a real address.
    * - Run until the current frame returns
      - ``finish``
      - Stops when the current function returns to its caller.
