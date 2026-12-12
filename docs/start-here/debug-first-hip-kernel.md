@@ -140,7 +140,7 @@ Select a wave by its ID:
 (gdb) thread <wave-thread-id>
 ```
 
-**Expected result:** The `AMDGPU Wave` entry is marked with `*` as the current thread.
+**Expected result:** ROCgdb prints a `[Switching to thread ...]` line that names the selected wave's thread. To select thread 7, run `thread 7`.
 
 ## 6. Select a lane
 
