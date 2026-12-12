@@ -442,6 +442,8 @@ To stop at a function, a source line, or an address, use ``break``:
     (gdb) break func_foo
     (gdb) break *0x0000ffffdeadbeef
 
+A breakpoint in a GPU kernel stays pending until the GPU code loads, so run ``set breakpoint pending on`` before you set it. See step 2 of :ref:`Kernel breakpoint isn't hit <rocgdb-bp-check-exists>`.
+
 To set a temporary breakpoint, use ``tbreak``:
 
 .. code-block:: shell
