@@ -36,6 +36,12 @@ $ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I<path-to-rocm-examples>/Co
 
 Replace `<path-to-rocm-examples>/Common` with the directory that holds the saxpy example's shared headers. If your application needs no extra include path, leave out `-I`.
 
+Then start the new ROCgdb session:
+
+```shell
+$ rocgdb ./saxpy
+```
+
 **Expected result:** The rebuilt binary runs without the debugger, and in ROCgdb, `list main` shows source lines.
 
 (rocgdb-bp-check-exists)=
