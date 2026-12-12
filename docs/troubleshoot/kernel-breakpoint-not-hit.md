@@ -31,8 +31,10 @@ Work through the steps in order. Each one rules out a common cause.
 If your build already uses `-ggdb -O0`, skip to {ref}`step 2 <rocgdb-bp-check-exists>`. Otherwise, rebuild with debug information (`-ggdb`) and no optimization (`-O0`), with `amdclang++`, and start a new ROCgdb session.
 
 ```shell
-$ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I../../Common main.hip -o saxpy
+$ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I<path-to-rocm-examples>/Common main.hip -o saxpy
 ```
+
+Replace `<path-to-rocm-examples>/Common` with the directory that holds the saxpy example's shared headers. If your application needs no extra include path, leave out `-I`.
 
 **Expected result:** The rebuilt binary runs without the debugger, and in ROCgdb, `list main` shows source lines.
 
