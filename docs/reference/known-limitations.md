@@ -101,8 +101,10 @@ These messages are described in {gdb-guide}`Device driver and ROCm runtime <AMD-
 ROCgdb needs debug information for the GPU code. It also reads only Code Object V3 or later, which is what the ROCm compiler produces by default. Build the way {ref}`Debug your first HIP kernel <rocgdb-first-hip-kernel-build>` does:
 
 ```shell
-$ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I../../Common main.hip -o saxpy
+$ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I<path-to-rocm-examples>/Common main.hip -o saxpy
 ```
+
+Replace `<path-to-rocm-examples>/Common` with the directory that holds the saxpy example's shared headers. If your application needs no extra include path, leave out `-I`.
 
 **Expected result:** The binary runs, and ROCgdb loads it without errors about the code object.
 
