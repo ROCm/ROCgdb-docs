@@ -30,6 +30,7 @@ Each ROCgdb concept, such as a GPU wave appearing as a GDB thread, is explained 
   $ cd rocm-examples/HIP-Basic/saxpy
   ```
 
+* `amdclang++` is on your `PATH`.
 * Your system can build and run HIP applications without the debugger.
 
 (rocgdb-first-hip-kernel-build)=
@@ -46,7 +47,7 @@ $ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I../../Common main.hip -o s
 
 :::{admonition} If this fails
 
-Fix the HIP build first. If you omit `-ggdb` or build above `-O0`, later steps show `<optimized out>` values or no source lines.
+If you omit `-ggdb` or build above `-O0`, later steps show `<optimized out>` values or no source lines.
 :::
 
 ## 2. Launch ROCgdb
@@ -139,7 +140,7 @@ Select a wave by its ID:
 (gdb) thread <wave-thread-id>
 ```
 
-**Expected result:** The `AMDGPU Wave` entry is marked with `*` as the current thread.
+**Expected result:** ROCgdb prints a `[Switching to thread ...]` line that names the selected wave's thread. To select thread 7, run `thread 7`.
 
 ## 6. Select a lane
 

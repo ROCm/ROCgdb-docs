@@ -31,15 +31,18 @@ Work through the steps in order. Each one rules out a common cause.
 If your build already uses `-ggdb -O0`, skip to {ref}`step 2 <rocgdb-bp-check-exists>`. Otherwise, rebuild with debug information (`-ggdb`) and no optimization (`-O0`), with `amdclang++`, and start a new ROCgdb session.
 
 ```shell
-$ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I../../Common main.hip -o saxpy
+$ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I<path-to-rocm-examples>/Common main.hip -o saxpy
+```
+
+Replace `<path-to-rocm-examples>/Common` with the directory that holds the saxpy example's shared headers. If your application needs no extra include path, leave out `-I`.
+
+Then start the new ROCgdb session:
+
+```shell
+$ rocgdb ./saxpy
 ```
 
 **Expected result:** The rebuilt binary runs without the debugger, and in ROCgdb, `list main` shows source lines.
-
-:::{admonition} If this fails
-
-* **The build fails.** Fix the HIP build first. The later steps need a binary that builds.
-:::
 
 (rocgdb-bp-check-exists)=
 
@@ -108,7 +111,11 @@ At the launch line, list the GPUs:
 (gdb) info agents
 ```
 
-**Expected result:** Execution stops at the launch line, and `info agents` lists every GPU you plan to debug with `A` (active) in the **State** column. ROCgdb printed no warnings that mention `amd-dbgapi` or `AMD GPU`.
+**Expected result:**
+
+* Execution stops at the launch line.
+* `info agents` lists every GPU you plan to debug with `A` (active) in the **State** column.
+* The output after `run` has no warnings that mention `amd-dbgapi` or `AMD GPU`.
 
 The kernel breakpoint is still `<PENDING>` here, because the GPU code loads when the kernel launches. The launch statement spans two source lines, and `next` steps through them one at a time. In the example, the launch is lines 86 and 87, and the line numbers depend on the version of the example:
 
@@ -120,7 +127,9 @@ The kernel breakpoint is still `<PENDING>` here, because the GPU code loads when
 The launch doesn't run on the first `next`. In the example, three `next` commands move from line 86 to line 87, back to line 86, and then to line 90, and the launch runs on the third. Run `next` until ROCgdb moves past the launch, then check the kernel breakpoint:
 
 ```shell
-(gdb) next
+(gdb) next                # line 86 to line 87
+(gdb) next                # back to line 86
+(gdb) next                # to line 90, and the launch runs
 (gdb) info breakpoints
 ```
 

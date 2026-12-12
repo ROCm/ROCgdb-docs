@@ -48,7 +48,7 @@ To attach ROCgdb to a program that's already running, find its process ID with `
    […]
    (gdb) continue
 
-For the full procedure, including what to do if the attach fails, see :ref:`rocgdb-attach`.
+Attaching pauses the application, and ``continue`` resumes it. For the full procedure, including what to do if the attach fails, see :ref:`rocgdb-attach`.
 
 Inspect kernel state
 ====================
@@ -154,6 +154,8 @@ Sample output for ``info agents``:
       2  A     AMDGPU Agent (GPUID 34915) gfx90a       AMD Instinct MI210 416   3328    0000:09:00.0
       3  A     AMDGPU Agent (GPUID 56224) gfx90a       AMD Instinct MI210 416   3328    0000:0c:00.0
       4  A     AMDGPU Agent (GPUID 33385) gfx90a       AMD Instinct MI210 416   3328    0000:11:00.0
+
+In the **State** column, ``A`` means the GPU is active. A GPU that shows ``U`` can't be debugged. See :ref:`Check that ROCgdb can see your GPU <rocgdb-kl-check-gpu>`.
 
 Sample output for ``info queues``:
 
@@ -266,7 +268,7 @@ Sample output for ``info args``:
 
     tid = 0
 
-Sample output for ``info locals``:
+Sample output for ``info locals``. The output depends on where you are stopped:
 
 .. code-block:: text
 
@@ -442,6 +444,10 @@ To stop at a function, a source line, or an address, use ``break``:
     (gdb) break func_foo
     (gdb) break *0x0000ffffdeadbeef
 
+``0x0000ffffdeadbeef`` is a placeholder. Replace it with a real address.
+
+A breakpoint in a GPU kernel stays pending until the GPU code loads, so run ``set breakpoint pending on`` before you set it. See step 2 of :ref:`Kernel breakpoint isn't hit <rocgdb-bp-check-exists>`.
+
 To set a temporary breakpoint, use ``tbreak``:
 
 .. code-block:: shell
@@ -449,6 +455,8 @@ To set a temporary breakpoint, use ``tbreak``:
     (gdb) tbreak <file>:<line-number>
     (gdb) tbreak func_foo
     (gdb) tbreak +24
+
+``+24`` is a line offset: 24 lines after the line where execution stopped in the selected frame.
 
 Set conditional breakpoints
 ---------------------------
@@ -474,6 +482,8 @@ To stop when a value changes, use ``watch``:
 .. code-block:: shell
 
     (gdb) watch foo[4]
+
+Use at most four ``watch`` (write) watchpoints with a combined size of 32 bytes or less, where each watchpoint's size counts as rounded up to a multiple of 8 bytes. For a ``watch -location`` example and the cases where a watchpoint stop is missed or late, see :ref:`Missed or late watchpoint stops <rocgdb-kl-watchpoint-writes>` and step 6 of :ref:`Wrong results <rocgdb-wr-watch>`.
 
 To stop when an event happens, use ``catch``:
 
@@ -514,7 +524,7 @@ Use these commands to choose which threads and waves resume when you step or con
      - More information
    * - Resume only the current thread or wave
      - ``set scheduler-locking on``
-     - `Scheduler locking mode <../ROCgdb/gdb/doc/gdb/All_002dStop-Mode.html#set-scheduler_002dlocking>`_
+     - `Scheduler locking mode <../ROCgdb/gdb/doc/gdb/All_002dStop-Mode.html#set-scheduler_002dlocking>`_. If you resume only a GPU wave with this on, Ctrl+C might not interrupt ROCgdb. If it doesn't, kill the ``rocgdb`` process from another terminal. See :ref:`Known limitations <rocgdb-kl-limitations>`.
    * - Turn on non-stop mode
      - ``set non-stop on``
      - `Non-stop mode <../ROCgdb/gdb/doc/gdb/Non_002dStop-Mode.html>`_. Run this before ``run`` or before you attach.
@@ -567,7 +577,7 @@ Use these commands to move through the program one step at a time or to resume i
      - Runs until a line after the current one, so you don't step through a loop more than once.
    * - Continue until an address
      - ``until *<address>``
-     - For example, ``until *0x0000ffffdeadbeef``.
+     - For example, ``until *0x0000ffffdeadbeef``, where ``0x0000ffffdeadbeef`` is a placeholder to replace with a real address.
    * - Run until the current frame returns
      - ``finish``
      - Stops when the current function returns to its caller.
@@ -593,4 +603,4 @@ Can't find a command?
 * For the AMD GPU commands and the debugging model, see `Debugging on AMD GPU <../ROCgdb/gdb/doc/gdb/AMD-GPU.html>`_ in the ROCgdb user guide.
 * For every GDB command, see the `full user guide <../ROCgdb/gdb/doc/gdb/index.html>`_.
 * The user guide is also installed with ROCm as an Info file at ``/opt/rocm/share/info/rocgdb/gdb.info`` (read it with ``info -f <path>``), along with the ROCgdb man pages.
-* If a command or sample on this page is wrong or missing, `open an issue <https://github.com/ROCm/ROCgdb/issues>`_.
+* If a command or sample on this page is wrong or missing, `open an issue in ROCm/ROCgdb-docs <https://github.com/ROCm/ROCgdb-docs/issues>`_.

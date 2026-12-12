@@ -1,5 +1,5 @@
 .. meta::
-   :description: Source-level debugger for Linux based on the GNU Debugger
+   :description: Set up the GDB dashboard text user interface and the Visual Studio Code debugger GUI for ROCgdb, including the launch.json settings to attach to or launch an application.
    :keywords: Install GDB TUI, AMD ROCm Debugger installation, ROCgdb TUI installation
 
 .. _setting-third-party:

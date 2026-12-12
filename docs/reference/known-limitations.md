@@ -9,7 +9,7 @@ myst:
 
 # Known limitations
 
-Find out whether ROCgdb can debug your GPU and setup, and whether what you're trying to do is a known limitation, before you spend time on it.
+Find out whether ROCgdb can debug your GPU and setup, and whether what you're trying to do is a known limitation, before you spend time on it. This page covers ROCgdb on Linux. For the Windows debugger limitations, see the [Limitations section of AMD ROCm debugger for Windows](https://rocm.docs.amd.com/projects/install-on-windows/en/latest/how-to/debugger-windows.html#limitations).
 
 ## When to use this page
 
@@ -101,8 +101,10 @@ These messages are described in {gdb-guide}`Device driver and ROCm runtime <AMD-
 ROCgdb needs debug information for the GPU code. It also reads only Code Object V3 or later, which is what the ROCm compiler produces by default. Build the way {ref}`Debug your first HIP kernel <rocgdb-first-hip-kernel-build>` does:
 
 ```shell
-$ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I../../Common main.hip -o saxpy
+$ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I<path-to-rocm-examples>/Common main.hip -o saxpy
 ```
+
+Replace `<path-to-rocm-examples>/Common` with the directory that holds the saxpy example's shared headers. If your application needs no extra include path, leave out `-I`.
 
 **Expected result:** The binary runs, and ROCgdb loads it without errors about the code object.
 
@@ -166,7 +168,7 @@ These limitations affect how you stop, step, and watch values in a kernel.
   - What to do instead
 * - Set a breakpoint in a kernel before the kernel has launched
   - Needs setup
-  - Run `set breakpoint pending on`, then set the breakpoint by kernel name. A line breakpoint is normally pending until the launch, but it can stop in the wrong place if the same line also has code in a code object that's already loaded. To resolve a breakpoint in the executable's kernels before the first launch, start ROCgdb with `HIP_ENABLE_DEFERRED_LOADING=0`. That doesn't affect code objects that load later, such as through `hipModuleLoad`. See {ref}`Kernel breakpoint isn't hit <rocgdb-troubleshoot-breakpoint-not-hit>`.
+  - Run `set breakpoint pending on`, then set the breakpoint by kernel name. To resolve a breakpoint in the executable's kernels before the first launch, start ROCgdb with `HIP_ENABLE_DEFERRED_LOADING=0`. That doesn't affect code objects that load later, such as through `hipModuleLoad`. Turning off deferred loading has limits: if the application calls `fork`, it might crash, and if it embeds many GPU code objects, ROCgdb might report errors because of open file limits. For the full steps, see {ref}`Kernel breakpoint isn't hit <rocgdb-troubleshoot-breakpoint-not-hit>`.
 * - Continue quickly when thousands of waves hit the same breakpoint
   - Limited
   - Use `break -lane 0` with `set scheduler-locking on`, which stops one lane and is cheaper than stopping every wave. `tbreak` also reduces the number of hits ROCgdb reports, not the number of waves that halt: many waves can still stop at the breakpoint address, and ROCgdb continues them when you resume. See {gdb-guide}`breakpoints on heterogeneous lanes <Heterogeneous-Debugging.html#break-commands>`.
@@ -175,7 +177,7 @@ These limitations affect how you stop, step, and watch values in a kernel.
   - Use at most four `watch` (write) watchpoints with a combined size of 32 bytes or less. Each watchpoint's size counts as rounded up to a multiple of 8 bytes. Beyond that, `continue` fails with `Could not insert hardware watchpoint`, and ROCgdb doesn't fall back to software watchpoints. A single watchpoint whose size alone is over 32 bytes is the exception: it falls back to a slow software watchpoint. `rwatch` and `awatch` are accepted, but `continue` then fails with the same error. To catch a read, put a conditional breakpoint on the line that reads the value. This only helps if you know which lines read it.
 * - Catch every write to a location with a watchpoint
   - Limited
-  - Watchpoints reach the GPU only after the ROCm runtime starts. Set them after your first kernel breakpoint, and set them again after `run` restarts the program. Some writes by `hipMemcpy` use direct memory access (DMA) and aren't seen: start ROCgdb with `HSA_ENABLE_SDMA=0`. On gfx10, gfx11, and gfx12, without precise memory, a write by a kernel's last instruction can be missed. Add code after the write, or move it earlier. Without precise memory, the stop can be reported after the writing instruction (on gfx90a and gfx942, after the writing line). To stop on the writing line, run `set amdgpu precise-memory on` before `run`, although precise memory isn't available on gfx10, gfx11, and gfx12. See {ref}`step 6 of Wrong results <rocgdb-wr-watch>`.
+  - Set watchpoints after your first kernel breakpoint, because they reach the GPU only after the ROCm runtime starts. Some writes aren't seen, and the stop can be reported after the write. See {ref}`Missed or late watchpoint stops <rocgdb-kl-watchpoint-writes>`.
 * - Single-step a wave when ROCgdb seems to wait forever
   - Limited
   - Press Ctrl+C to cancel the step, then run it again.
@@ -195,6 +197,19 @@ These limitations affect how you stop, step, and watch values in a kernel.
   - Limited
   - A running wave might not hit the breakpoint, or see the memory change, until it next stops. Memory that running waves write might not be visible until they stop.
 ```
+
+(rocgdb-kl-watchpoint-writes)=
+
+#### Missed or late watchpoint stops
+
+If a watchpoint doesn't catch every write to a location, or stops on a different line than the write, check these conditions:
+
+* **Runtime start.** Watchpoints reach the GPU only after the ROCm runtime starts. Set them after your first kernel breakpoint, and set them again after `run` restarts the program.
+* **DMA copies.** Some writes by `hipMemcpy` use direct memory access (DMA) and aren't seen. Start ROCgdb with `HSA_ENABLE_SDMA=0`.
+* **A kernel's last instruction on gfx10, gfx11, and gfx12.** Without precise memory, a write by a kernel's last instruction can be missed. Add code after the write, or move it earlier.
+* **Where the stop is reported.** Without precise memory, the stop can be reported after the writing instruction (on gfx90a and gfx942, after the writing line). To stop on the writing line, run `set amdgpu precise-memory on` before `run`. Precise memory isn't available on gfx10, gfx11, and gfx12.
+
+For a walkthrough, see {ref}`step 6 of Wrong results <rocgdb-wr-watch>`.
 
 ### Inspecting values
 
