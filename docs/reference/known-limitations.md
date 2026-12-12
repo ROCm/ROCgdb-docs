@@ -9,7 +9,7 @@ myst:
 
 # Known limitations
 
-Find out whether ROCgdb can debug your GPU and setup, and whether what you're trying to do is a known limitation, before you spend time on it.
+Find out whether ROCgdb can debug your GPU and setup, and whether what you're trying to do is a known limitation, before you spend time on it. This page covers ROCgdb on Linux. For the Windows debugger limitations, see the [Limitations section of AMD ROCm debugger for Windows](https://rocm.docs.amd.com/projects/install-on-windows/en/latest/how-to/debugger-windows.html#limitations).
 
 ## When to use this page
 
