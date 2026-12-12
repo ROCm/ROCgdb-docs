@@ -121,7 +121,9 @@ The kernel breakpoint is still `<PENDING>` here, because the GPU code loads when
 The launch doesn't run on the first `next`. In the example, three `next` commands move from line 86 to line 87, back to line 86, and then to line 90, and the launch runs on the third. Run `next` until ROCgdb moves past the launch, then check the kernel breakpoint:
 
 ```shell
-(gdb) next
+(gdb) next                # line 86 to line 87
+(gdb) next                # back to line 86
+(gdb) next                # to line 90, and the launch runs
 (gdb) info breakpoints
 ```
 
