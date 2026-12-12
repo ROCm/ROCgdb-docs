@@ -48,7 +48,7 @@ To attach ROCgdb to a program that's already running, find its process ID with `
    […]
    (gdb) continue
 
-For the full procedure, including what to do if the attach fails, see :ref:`rocgdb-attach`.
+Attaching pauses the application, and ``continue`` resumes it. For the full procedure, including what to do if the attach fails, see :ref:`rocgdb-attach`.
 
 Inspect kernel state
 ====================
