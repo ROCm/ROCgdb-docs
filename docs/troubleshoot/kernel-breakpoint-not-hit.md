@@ -36,11 +36,6 @@ $ amdclang++ -ggdb -O0 -x hip --offload-arch=native -I../../Common main.hip -o s
 
 **Expected result:** The rebuilt binary runs without the debugger, and in ROCgdb, `list main` shows source lines.
 
-:::{admonition} If this fails
-
-* **The build fails.** Fix the HIP build first. The later steps need a binary that builds.
-:::
-
 (rocgdb-bp-check-exists)=
 
 ## 2. Check that the breakpoint exists
