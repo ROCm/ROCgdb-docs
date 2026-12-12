@@ -516,7 +516,7 @@ Use these commands to choose which threads and waves resume when you step or con
      - More information
    * - Resume only the current thread or wave
      - ``set scheduler-locking on``
-     - `Scheduler locking mode <../ROCgdb/gdb/doc/gdb/All_002dStop-Mode.html#set-scheduler_002dlocking>`_
+     - `Scheduler locking mode <../ROCgdb/gdb/doc/gdb/All_002dStop-Mode.html#set-scheduler_002dlocking>`_. If you resume only a GPU wave with this on, Ctrl+C might not interrupt ROCgdb. If it doesn't, kill the ``rocgdb`` process from another terminal. See :ref:`Known limitations <rocgdb-kl-limitations>`.
    * - Turn on non-stop mode
      - ``set non-stop on``
      - `Non-stop mode <../ROCgdb/gdb/doc/gdb/Non_002dStop-Mode.html>`_. Run this before ``run`` or before you attach.
