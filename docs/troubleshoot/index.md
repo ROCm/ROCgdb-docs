@@ -76,7 +76,7 @@ If ROCgdb can't debug your GPU, start here.
 
 ROCgdb can't see your GPU, or it prints a warning about the driver, firmware, or runtime. Start with these checks:
 
-1. Run `info agents`, and check that every GPU you plan to debug appears with `A`. See {ref}`Check that ROCgdb can see your GPU <rocgdb-kl-check-gpu>`.
+1. Start the application under ROCgdb and stop at the start of `main`, for example with `break main`, then `run`. Before the program runs, `info agents` lists no agents. At `main`, run `info agents`, and check that every GPU you plan to debug appears with `A`. See {ref}`Check that ROCgdb can see your GPU <rocgdb-kl-check-gpu>`.
 2. Scroll back to where you typed `run`, and look for a warning that mentions `amd-dbgapi` or `AMD GPU`. See {ref}`Read the startup warnings <rocgdb-kl-warnings>`.
 
 ## All troubleshooting pages
