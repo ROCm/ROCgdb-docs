@@ -95,7 +95,13 @@ Thread 21 "saxpy_kernel" hit Breakpoint 2, with lane 40, saxpy_kernel (a=2, d_x=
 39	  const unsigned int global_idx = blockIdx.x * blockDim.x + threadIdx.x;
 ```
 
-It's Breakpoint 2 if you ran {ref}`step 1 <rocgdb-wr-check-hiperr>` first, because that step set `catch hiperr`. Otherwise it's Breakpoint 1. The numbers depend on your system. The lane is the thread index modulo the wave size, so it's lane 40 on gfx9 GPUs and lane 8 on wave32 GPUs such as gfx1100 and gfx1201. The thread number and the wave part of the lane ID (`1:1:1:16`) also vary. The `main.hip` line numbers depend on the version of the example: on the `amd-staging` branch, `saxpy_kernel` starts at line 36 and this line is 39.
+It's Breakpoint 2 if you ran {ref}`step 1 <rocgdb-wr-check-hiperr>` first, because that step set `catch hiperr`. Otherwise it's Breakpoint 1.
+
+The numbers depend on your system:
+
+* The lane is the thread index modulo the wave size, so it's lane 40 on gfx9 GPUs and lane 8 on wave32 GPUs such as gfx1100 and gfx1201.
+* The thread number and the wave part of the lane ID (`1:1:1:16`) also vary.
+* The `main.hip` line numbers depend on the version of the example: on the `amd-staging` branch, `saxpy_kernel` starts at line 36 and this line is 39.
 
 Confirm you're on the right work-item:
 
@@ -137,7 +143,7 @@ $5 = 1001
 $6 = 1
 ```
 
-The `$` numbers carry on from the two prints in step 3. Before the `next`, `global_idx` isn't set yet and prints `0`.
+Here, `next` goes from line 39 to line 43 because lines 40 to 42 are a blank line and comments. The `$` numbers carry on from the two prints in step 3. Before the `next`, `global_idx` isn't set yet and prints `0`.
 
 **Expected result:** Every input matches what you expect. Here, that means `a = 2`, `x[1000] = 1001` and `y[1000] = 1`, so the kernel should write `2 * 1001 + 1 = 2003`.
 
