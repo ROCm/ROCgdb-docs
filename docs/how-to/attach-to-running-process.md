@@ -25,7 +25,7 @@ If you can start the application yourself, use {ref}`Debug your first HIP kernel
 
 * ROCgdb is installed. See {ref}`Install ROCgdb <rocgdb-installation>`.
 * You're logged in with the account that runs the application.
-* The application is built with `-ggdb`, so ROCgdb can show source lines.
+* The application is built with `-ggdb -O0`, so ROCgdb can show source lines and variables.
 
 :::{note}
 The sample output on this page comes from long-running test programs, not the stock saxpy example. saxpy exits before you can attach while a kernel runs.
@@ -37,7 +37,7 @@ The sample output on this page comes from long-running test programs, not the st
 
 (rocgdb-attach-env)=
 
-## 1. Start the application with HSA_ENABLE_DEBUG=1
+## 1. Start the application with HSA_ENABLE_DEBUG=1 (needed only on GPUs like gfx90a)
 
 On some GPUs, such as gfx90a, waves that started before ROCgdb attached can't report their dispatch or workgroup position. Setting `HSA_ENABLE_DEBUG=1` before the application starts makes that information available on every GPU. You need it only on GPUs like gfx90a. gfx942, gfx1100, and gfx1201 report complete IDs without it. To find your GPU, run `rocminfo | grep gfx`. Without the variable, a GPU like gfx90a shows `?` for the missing IDs in {ref}`step 4 <rocgdb-attach-threads>`.
 
