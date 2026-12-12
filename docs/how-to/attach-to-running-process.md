@@ -25,7 +25,7 @@ If you can start the application yourself, use {ref}`Debug your first HIP kernel
 
 * ROCgdb is installed. See {ref}`Install ROCgdb <rocgdb-installation>`.
 * You're logged in with the account that runs the application.
-* The application is built with `-ggdb -O0`, so ROCgdb can show source lines and variables.
+* The application is built with `-ggdb`, so ROCgdb can show source lines. Build with `-O0` as well if you want to inspect variables, because optimization can remove them.
 
 :::{note}
 The sample output on this page comes from long-running test programs, not the stock saxpy example. saxpy exits before you can attach while a kernel runs.
