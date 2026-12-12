@@ -177,7 +177,7 @@ These limitations affect how you stop, step, and watch values in a kernel.
   - Use at most four `watch` (write) watchpoints with a combined size of 32 bytes or less. Each watchpoint's size counts as rounded up to a multiple of 8 bytes. Beyond that, `continue` fails with `Could not insert hardware watchpoint`, and ROCgdb doesn't fall back to software watchpoints. A single watchpoint whose size alone is over 32 bytes is the exception: it falls back to a slow software watchpoint. `rwatch` and `awatch` are accepted, but `continue` then fails with the same error. To catch a read, put a conditional breakpoint on the line that reads the value. This only helps if you know which lines read it.
 * - Catch every write to a location with a watchpoint
   - Limited
-  - Watchpoints reach the GPU only after the ROCm runtime starts. Set them after your first kernel breakpoint, and set them again after `run` restarts the program. Some writes by `hipMemcpy` use direct memory access (DMA) and aren't seen: start ROCgdb with `HSA_ENABLE_SDMA=0`. On gfx10, gfx11, and gfx12, without precise memory, a write by a kernel's last instruction can be missed. Add code after the write, or move it earlier. Without precise memory, the stop can be reported after the writing instruction (on gfx90a and gfx942, after the writing line). To stop on the writing line, run `set amdgpu precise-memory on` before `run`, although precise memory isn't available on gfx10, gfx11, and gfx12. See {ref}`step 6 of Wrong results <rocgdb-wr-watch>`.
+  - Set watchpoints after your first kernel breakpoint, because they reach the GPU only after the ROCm runtime starts. Some writes aren't seen, and the stop can be reported late. See {ref}`Missed or late watchpoint stops <rocgdb-kl-watchpoint-writes>`.
 * - Single-step a wave when ROCgdb seems to wait forever
   - Limited
   - Press Ctrl+C to cancel the step, then run it again.
@@ -197,6 +197,19 @@ These limitations affect how you stop, step, and watch values in a kernel.
   - Limited
   - A running wave might not hit the breakpoint, or see the memory change, until it next stops. Memory that running waves write might not be visible until they stop.
 ```
+
+(rocgdb-kl-watchpoint-writes)=
+
+#### Missed or late watchpoint stops
+
+If a watchpoint doesn't catch every write to a location, or stops on a different line than the write, check these conditions:
+
+* **Runtime start.** Watchpoints reach the GPU only after the ROCm runtime starts. Set them after your first kernel breakpoint, and set them again after `run` restarts the program.
+* **DMA copies.** Some writes by `hipMemcpy` use direct memory access (DMA) and aren't seen. Start ROCgdb with `HSA_ENABLE_SDMA=0`.
+* **A kernel's last instruction on gfx10, gfx11, and gfx12.** Without precise memory, a write by a kernel's last instruction can be missed. Add code after the write, or move it earlier.
+* **Where the stop is reported.** Without precise memory, the stop can be reported after the writing instruction (on gfx90a and gfx942, after the writing line). To stop on the writing line, run `set amdgpu precise-memory on` before `run`. Precise memory isn't available on gfx10, gfx11, and gfx12.
+
+For a walkthrough, see {ref}`step 6 of Wrong results <rocgdb-wr-watch>`.
 
 ### Inspecting values
 
