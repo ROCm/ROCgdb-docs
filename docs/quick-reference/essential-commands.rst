@@ -155,6 +155,8 @@ Sample output for ``info agents``:
       3  A     AMDGPU Agent (GPUID 56224) gfx90a       AMD Instinct MI210 416   3328    0000:0c:00.0
       4  A     AMDGPU Agent (GPUID 33385) gfx90a       AMD Instinct MI210 416   3328    0000:11:00.0
 
+In the **State** column, ``A`` means the GPU is active. A GPU that shows ``U`` can't be debugged. See :ref:`Check that ROCgdb can see your GPU <rocgdb-kl-check-gpu>`.
+
 Sample output for ``info queues``:
 
 .. code-block:: text
@@ -266,7 +268,7 @@ Sample output for ``info args``:
 
     tid = 0
 
-Sample output for ``info locals``:
+Sample output for ``info locals``. The output depends on where you are stopped:
 
 .. code-block:: text
 
