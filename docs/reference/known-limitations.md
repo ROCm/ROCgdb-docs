@@ -177,7 +177,7 @@ These limitations affect how you stop, step, and watch values in a kernel.
   - Use at most four `watch` (write) watchpoints with a combined size of 32 bytes or less. Each watchpoint's size counts as rounded up to a multiple of 8 bytes. Beyond that, `continue` fails with `Could not insert hardware watchpoint`, and ROCgdb doesn't fall back to software watchpoints. A single watchpoint whose size alone is over 32 bytes is the exception: it falls back to a slow software watchpoint. `rwatch` and `awatch` are accepted, but `continue` then fails with the same error. To catch a read, put a conditional breakpoint on the line that reads the value. This only helps if you know which lines read it.
 * - Catch every write to a location with a watchpoint
   - Limited
-  - Set watchpoints after your first kernel breakpoint, because they reach the GPU only after the ROCm runtime starts. Some writes aren't seen, and the stop can be reported late. See {ref}`Missed or late watchpoint stops <rocgdb-kl-watchpoint-writes>`.
+  - Set watchpoints after your first kernel breakpoint, because they reach the GPU only after the ROCm runtime starts. Some writes aren't seen, and the stop can be reported after the write. See {ref}`Missed or late watchpoint stops <rocgdb-kl-watchpoint-writes>`.
 * - Single-step a wave when ROCgdb seems to wait forever
   - Limited
   - Press Ctrl+C to cancel the step, then run it again.
