@@ -477,6 +477,8 @@ To stop when a value changes, use ``watch``:
 
     (gdb) watch foo[4]
 
+Use at most four ``watch`` (write) watchpoints with a combined size of 32 bytes or less, where each watchpoint's size counts as rounded up to a multiple of 8 bytes. For a ``watch -location`` example and the cases where a watchpoint stop is missed or late, see :ref:`Missed or late watchpoint stops <rocgdb-kl-watchpoint-writes>` and step 6 of :ref:`Wrong results <rocgdb-wr-watch>`.
+
 To stop when an event happens, use ``catch``:
 
 .. list-table::
