@@ -83,6 +83,7 @@ ROCgdb can't see your GPU, or it prints a warning about the driver, firmware, or
 
 * {ref}`rocgdb-troubleshoot-breakpoint-not-hit`: Your kernel breakpoint never stops, stops on the wrong line, or the application exits before the kernel runs.
 * {ref}`rocgdb-troubleshoot-wrong-results`: Your kernel runs to completion but some output values are wrong, or a value you print isn't what you expect.
-* {ref}`rocgdb-known-limitations`: ROCgdb doesn't see your GPU, prints a warning that mentions `amd-dbgapi` or `AMD GPU`, or a feature doesn't work the way it does in CPU code.
+
+The GPU checks on this page link to the reference page {ref}`rocgdb-known-limitations`. Use it when ROCgdb doesn't see your GPU, prints a warning that mentions `amd-dbgapi` or `AMD GPU`, or a feature doesn't work the way it does in CPU code.
 
 If your problem isn't listed, check whether it's a {ref}`known limitation <rocgdb-kl-limitations>`. If no row matches, follow {ref}`Report a problem <rocgdb-kl-report>` to choose where to send it and what evidence to include.
